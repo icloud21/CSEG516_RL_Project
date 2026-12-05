@@ -61,10 +61,10 @@ def replication():
     _, paired = trajectories("notebook_close", "notebook", PAIR_COLS)
     paired_shares, _ = account_metrics(paired[:, :len(SEEDS)])
     records = []
-    for label, returns, precision in (("저자가 공개한 계좌", original, 3),
-            ("독립 재학습", independent_returns, 2), ("주문 단위 비교용 주수 주문", paired_shares, 2)):
+    for label, returns, precision in (("Authors’ published accounts", original, 3),
+            ("Independent retraining runs", independent_returns, 2), ("Share-based orders in the paired experiment", paired_shares, 2)):
         records.append((label, len(returns), signed(returns.mean(), precision), f"{returns.std(ddof=1):.2f}"))
-    return table("종가 체결 계좌의 누적수익률", ["계좌", "실행 수", "평균 (%)", "표본 표준편차 (%p)"], records)
+    return table("Cumulative returns with same-day close execution", ["Account group", "Runs", "Mean return (%)", "Sample SD (pp)"], records)
 
 
 def scenario(title, archive, calendar, has_hold):
@@ -74,57 +74,56 @@ def scenario(title, archive, calendar, has_hold):
     n = len(SEEDS)
     differences = gains[n:2*n] - gains[:n]
     records = []
-    for label, group in (("주수 주문", slice(0, n)), ("원화 주문", slice(n, 2*n))):
+    for label, group in (("Share-based orders", slice(0, n)), ("KRW-based orders", slice(n, 2*n))):
         returns = gains[group]
         records.append((label, signed(returns.mean()), f"{returns.std(ddof=1):.2f}", signed(mdd[group].mean())))
     if has_hold:
-        records.append(("동일금액 매수 후 보유", signed(gains[-1]), "단일 계좌", signed(mdd[-1])))
+        records.append(("Equal-weight buy and hold", signed(gains[-1]), "Single account", signed(mdd[-1])))
         log_returns = np.diff(np.log(np.vstack([np.full(2*n, START), nav[:, :2*n]])), axis=0)
         limits = market_time_interval(log_returns)
-        interval_label = "동일한 시드를 고정하고 거래일을 20일 단위로 묶어 재표집한"
+        interval_label = "resampling trading days in blocks of 20 with the same seeds held fixed"
     else:
         radius = T_DF4 * differences.std(ddof=1) / np.sqrt(n)
         limits = (differences.mean() - radius, differences.mean() + radius)
-        interval_label = "다섯 시드의 대응표본 t 분포를 사용한"
+        interval_label = "using a paired t interval across the five seeds"
     paired_rows = []
     for i, seed in enumerate(SEEDS):
         paired_rows.append((seed, signed(gains[i]), signed(gains[n+i]), signed(differences[i]),
                             signed(mdd[i]), signed(mdd[n+i])))
-    summary = table("전략별 성과", ["전략", "평균 누적수익률 (%)", "표본 표준편차 (%p)", "평균 최대낙폭 (%)"], records)
-    pairs = table("같은 시드에서 학습한 두 전략의 계좌", ["시드", "주수 수익률 (%)", "원화 수익률 (%)",
-                  "차이 (%p)", "주수 최대낙폭 (%)", "원화 최대낙폭 (%)"], paired_rows)
+    summary = table("Performance by strategy", ["Strategy", "Mean return (%)", "Sample SD (pp)", "Mean max. drawdown (%)"], records)
+    pairs = table("Share-based and KRW-based orders at each training seed", ["Seed", "Share return (%)", "KRW return (%)",
+                  "Difference (pp)", "Share max. drawdown (%)", "KRW max. drawdown (%)"], paired_rows)
     date_range = " – ".join(f"{str(day)[:4]}.{str(day)[4:6]}.{str(day)[6:]}" for day in (days[0], days[-1]))
-    return f'''<section><h2>{escape(title)}</h2><p class="meta">{date_range} · {len(days):,}거래일</p>
-{summary}<p>같은 시드 {n}쌍 중 <strong>{np.count_nonzero(differences > 0)}쌍</strong>에서 원화 주문의 수익률이 높았다.
-평균 수익률 차이는 <strong>{signed(differences.mean())}%p</strong>였다.</p>
-<p class="note">{interval_label} 수익률 차이의 95% 신뢰구간은 [{signed(limits[0])}, {signed(limits[1])}]%p였다.</p>
-<details open><summary>시드별 수익률과 최대낙폭</summary>{pairs}</details></section>'''
+    return f'''<section><h2>{escape(title)}</h2><p class="meta">{date_range} · {len(days):,} trading days</p>
+{summary}<p>Across {n} paired seeds, KRW-based orders earned a higher return in <strong>{np.count_nonzero(differences > 0)} pairs</strong>.
+The mean difference was <strong>{signed(differences.mean())} percentage points</strong>.</p>
+<p class="note">The 95% confidence interval for the return difference was [{signed(limits[0])}, {signed(limits[1])}] pp, {interval_label}.</p>
+<details open><summary>Returns and maximum drawdowns by seed</summary>{pairs}</details></section>'''
 
 
 def main():
     check_integrity()
     comparisons = [
-        scenario("원 논문 기간 · 당일 종가 체결", "notebook_close", "notebook", False),
-        scenario("원 논문 기간 · 다음 거래일 시가 체결", "open_early_10bp", "early", True),
-        scenario("후속 기간 · 다음 거래일 시가 체결", "open_late_10bp", "late", True),
+        scenario("Original study period · same-day close execution", "notebook_close", "notebook", False),
+        scenario("Original study period · next-open execution", "open_early_10bp", "early", True),
+        scenario("Follow-up period · next-open execution", "open_late_10bp", "late", True),
     ]
     document = f'''<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KOSPI 30종목 주문 단위별 실험 결과</title><style>{STYLE}</style></head>
-<body><main><header><h1>KOSPI 30종목 주문 단위별 실험 결과</h1>
-<p>같은 강도의 신호로 같은 주식 수를 주문하는 전략과 비슷한 원화 금액을 주문하는 전략을 비교했다.
-각 전략은 초기 자산 10억 원에서 시작했고, 매수와 매도 때 각각 거래대금의 0.10%를 차감했다.</p></header>
-<section><h2>논문 표 4의 재현</h2><p>저자가 공개한 계좌는 종가를 기준으로 2016.01.05부터 2020.08.14까지 집계했다.
-공개 자료로 당시 모델 가중치와 초기 난수 상태, 한국 거래 환경 구현 전체를 확인할 수 없었다.
-독립 재학습에서는 공개 학습 함수와 복원한 거래 환경을 사용했다.
-주문 방식 비교에는 별도로 같은 시드 다섯 개를 사용했다.</p>{replication()}</section>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order sizing for 30 KOSPI stocks · Experimental results</title><style>{STYLE}</style></head>
+<body><main><header><h1>Order sizing for 30 KOSPI stocks</h1>
+<p>For signals of equal strength, one strategy ordered the same number of shares and the other targeted a similar amount in Korean won (KRW).
+Each account started with KRW 1 billion and paid 0.10% of the transaction value on each purchase and sale.</p></header>
+<section><h2>Replication of Table 4</h2><p>The authors’ published accounts cover 2016.01.05 through 2020.08.14 with trades at the closing price.
+The public materials did not include the original model weights, initial random states, or complete Korean trading environment.
+We used the published training functions and reconstructed the trading environment for the independent runs.
+The order-sizing comparison used a separate set of five seeds shared by both strategies.</p>{replication()}</section>
 {"".join(comparisons)}
-<footer><p>각 전략의 누적수익률(%)은 (최종 자산 ÷ 초기 자산 − 1) × 100으로 계산했다.
-표준편차는 시드별 누적수익률의 표본 표준편차다. 최대낙폭은 계좌별 고점 대비 최저 하락률을 구해 평균했다.
-동일금액 매수 후 보유 값은 같은 30종목을 보유한 단일 계좌에서 계산했다.</p>
-<p class="note">다음 시가 모의실험에서는 전일 종가까지의 정보로 주문을 정했다. 시가와 당일 총거래량으로 거래 가능일을 사후 판별했다.
-원 논문 기간의 셀트리온은 원자료의 거래량이 0으로 기록된 날을 별도 일봉과 대조했다. 이 기준은 개장 시점의 실제 체결 여부와 다를 수 있다.
-후속 기간에는 원화 주문보다 단순 보유의 수익률이 높았으며, 시가 체결 두 기간의 블록 신뢰구간은 모두 0을 포함했다.</p>
+<footer><p>Cumulative return (%) = (ending equity ÷ initial equity − 1) × 100. Sample standard deviation (SD) measures the spread of returns across seeds in percentage points (pp).
+Mean maximum drawdown averages the largest peak-to-trough decline of each account. The equal-weight buy-and-hold benchmark holds the same 30 stocks in a single account.</p>
+<p class="note">In the next-open simulations, the strategies chose orders using information available at the previous close. We used opening prices and full-day trading volumes to identify tradable dates retrospectively.
+For Celltrion, we checked dates with zero volume in the original study data against a second daily price series. Actual fills at the open may differ.
+Buy and hold outperformed KRW-based orders in the follow-up period. The block confidence intervals for both next-open periods included zero.</p>
 </footer></main></body></html>
 '''
     output = Path(__file__).resolve().parents[1] / "experiment_results.html"

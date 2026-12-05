@@ -1,46 +1,58 @@
-# 일별 계좌로 보고서 수치 확인하기
+<a name="일별-계좌로-보고서-수치-확인하기"></a>
 
-이 폴더의 일별 계좌 평가액과 종목군별 매수대금으로 논문 표 4의 평균 수익률, 자체 실험의 누적수익률·최대낙폭, 주문 방식에 따른 매수대금 비중을 다시 계산할 수 있다. 저장된 가중치에서 모델을 선발하고 일별 주문을 생성하는 방법은 프로젝트 실행 안내에 설명했다. [모델을 이용한 재현 절차](../scripts/README.md#저장-모델로-거래-재현)
+# Verify the report against daily account values
 
-## 실행
+The daily account values and purchase amounts by stock price group reproduce the mean return in Table 4 of the original study, our strategy returns and drawdowns, and the share of purchases allocated to each price group. [Replay trades with saved models](../scripts/README.md#replay-trades-with-saved-models)
 
-저장소 루트에서 Python 3.10 이상과 NumPy로 아래 명령을 실행한다. 검산에는 저장소에 포함된 계좌 자료를 사용한다. 출력에는 독립 재학습 결과, 5개 시드의 비교 결과, 거래 비용을 높였을 때의 수익률, 연환산 샤프 비율, 최대낙폭, 원화 주문 수익률이 높았던 연도 수, 수익률 차이의 신뢰구간이 포함된다.
+<a name="실행"></a>
+
+## Run the checks
+
+From the repository root, use Python 3.10 or newer and NumPy. The script reads the archived accounts and reports independent retraining results, five-seed comparisons, returns under higher transaction costs, annualized Sharpe ratios, maximum drawdowns, years in which the KRW-based strategy led, and confidence intervals for return differences.
 
 ```bash
 python -m pip install numpy
 python evidence/verify_report.py
 ```
 
-아래 옵션을 붙이면 저자의 2022년 커밋에서 계좌 CSV 90개(5회 × 18구간)를 직접 내려받는다. 각 파일의 Git 해시를 확인하고, 앞 구간의 종료 자산이 다음 구간의 시작 자산과 같은지 검사한다. 첫 거래일과 마지막 이틀의 평가액도 저장소의 기록과 대조한다.
+The optional command below downloads the authors' 90 account CSVs (5 runs × 18 windows) from their 2022 commit. It checks each file's Git hash, verifies continuity between the closing value of each window and the opening value of the next, and compares valuations on the first day and the final two days with the archived records.
 
 ```bash
 python evidence/verify_report.py --check-author-files
 ```
 
-마지막 줄에 `All report checks passed.`가 표시되면 계산 결과가 보고서의 반올림 자릿수에서 일치한 것이다. 파일 해시, 거래일 수, 계좌 열, 계산 결과 중 하나라도 검사를 통과하지 못하면 실패 항목을 표시하고 종료한다.
+The final line reads `All report checks passed.` if the figures match to the precision used in the report. A mismatch in the file hashes, trading-day counts, account columns or calculated figures stops the check and identifies the failed item.
 
-## 시드별 결과표
+<a name="시드별-결과표"></a>
 
-종가 체결 1개 조건과 다음 시가 체결 2개 조건을 각각 같은 시드 5쌍으로 비교했다. 한 행에서 주수 주문과 원화 주문의 누적수익률(%)과 최대낙폭(%)을 확인할 수 있다. `won_minus_share_pp`는 같은 시드에서 원화 주문 수익률에서 주수 주문 수익률을 뺀 값(%p)이다. 날짜는 실제 평가에 사용한 첫날과 마지막 날이다. [시드별 결과 CSV](../reports/paired-seed-results.csv)
+## Results by seed
 
-표를 다시 만들려면 저장소 루트에서 `python evidence/export_seed_results.py`를 실행한다.
+Each row compares share-based and KRW-based orders for one matching seed. There are five seed pairs for each of three scenarios (one same-close and two next-open). Returns and maximum drawdowns are percentages. `won_minus_share_pp` is the difference in cumulative return (KRW-based minus share-based) in percentage points. The dates are the actual first and last evaluation days. [Download the results by seed](../reports/paired-seed-results.csv)
 
-## 자료의 출처
+To regenerate the table from the repository root, run `python evidence/export_seed_results.py`.
 
-| 공개 자료 | 계좌 또는 금액의 출처 | 수치 계산에 쓰는 관측값 |
+<a name="자료의-출처"></a>
+
+## Data sources
+
+| File | Source | Observations |
 |---|---|---|
-| [author_endpoints.csv](data/author_endpoints.csv), [author_blob_ids.csv](data/author_blob_ids.csv) | [기준 연구의 표 4](https://doi.org/10.3390/app13010633)와 [저자 저장소의 계좌 기록](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879/resultss) | 5회 각각의 시작 자산과 2020년 8월 13일·14일의 평가액, 원본 90개 파일의 Git 식별자. 실행 번호 1–5는 저자의 반복 순서다. |
-| [independent_close.csv.gz](data/independent_close.csv.gz) | 저자 학습 함수로 이 프로젝트에서 독립 실행한 두 묶음(`author_results`, `author_results_tf154_cpu_repeat`)의 실행별 `daily.csv` | 최초 5회와 두 번째 5회의 일별 평가액. 저자 실행과 짝을 이루는 시드는 공개 자료에서 확인할 수 없다. |
-| [notebook_close.csv.gz](data/notebook_close.csv.gz) | [종가 체결 스크립트](../Project/post2020/paired_order_training/notebook_calendar.py)로 저장된 모델에서 다시 생성한 일별 계좌 | 두 주문 방식 × 같은 시드 5쌍의 일별 평가액. 저자 공개 계좌 기간 2016.01.05–2020.08.14, 1,134행. |
-| `data/open_{early,late}_10bp.csv.gz` | 다음 시가 체결 재평가에서 저장한 각 `seed_*.npz`의 `dates`, `nav` 및 초기 동일금액 매수 후 보유 계좌 | 논문 기간(2016.01.04–2020.08.13) 1,134거래일, 후속 기간(2020.09.01–2025.12.30) 1,307거래일. 매수·매도 편도 0.10%. |
-| `data/open_{early,late}_30bp.csv.gz` | 편도 비용을 0.30%로 높인 뒤 검증 구간에서 모델을 다시 선발하고, 바뀐 현금·보유 수량으로 매매를 모의한 계좌 | 두 주문 방식의 일별 평가액. 학습된 가중치는 0.10% 실험의 것을 고정했다. |
-| [purchase_krw_by_price_group.csv](data/purchase_krw_by_price_group.csv) | 두 기간의 모의 체결 수량과 해당일의 시가에서 집계 | 특정 시드·전략에서 전일 수정종가 순위 하위·중간·상위 10종목에 쓴 원화 매수대금 합계. 평가 구간 첫날은 전일 종가 순위가 없어 제외했다. |
+| [author_endpoints.csv](data/author_endpoints.csv), [author_blob_ids.csv](data/author_blob_ids.csv) | [Table 4 of the original study](https://doi.org/10.3390/app13010633) and [the authors' account records](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879/resultss) | Starting value and values on August 13 and 14, 2020 for each of five runs, plus Git object IDs for the 90 original files. Run IDs 1–5 follow the authors' run order. |
+| [independent_close.csv.gz](data/independent_close.csv.gz) | Per-run `daily.csv` from two independent batches of the authors' training function (`author_results` and `author_results_tf154_cpu_repeat`) | Daily values from two batches of five runs. The available records do not identify matching seeds for the authors' runs. |
+| [notebook_close.csv.gz](data/notebook_close.csv.gz) | Accounts regenerated from the saved models using the [same-close replay script](../Project/post2020/paired_order_training/notebook_calendar.py) | Two order rules and five matching seeds over the authors' account period, 2016-01-05 to 2020-08-14 (1,134 rows). |
+| `data/open_{early,late}_10bp.csv.gz` | `dates` and `nav` in each next-open replay's `seed_*.npz`, plus the account that initially invested equal amounts in each stock and held them | Original study period, 2016-01-04 to 2020-08-13 (1,134 trading days). Follow-up period, 2020-09-01 to 2025-12-30 (1,307 trading days). Trading cost is 0.10% on each buy and sell. |
+| `data/open_{early,late}_30bp.csv.gz` | Accounts replayed at a 0.30% cost per side, with model selection repeated on validation data and subsequent trades based on updated cash and positions | Daily account values for both rules. Model weights are fixed at those trained for the 0.10% scenario. |
+| [purchase_krw_by_price_group.csv](data/purchase_krw_by_price_group.csv) | Simulated quantities filled and opening prices in both periods | Total KRW spent by seed and strategy on the bottom, middle and top ten stocks ranked by the previous adjusted close. The first evaluation day is omitted because no previous-close rank was available. |
 
-각 `.csv.gz` 파일은 gzip 압축을 풀면 UTF-8 CSV가 된다. `date`는 YYYYMMDD 거래일이며, 나머지 열의 단위는 원이다. `share_<seed>`와 `won_<seed>`는 같은 초기화 시드끼리 대응한다. 압축본은 공개 계좌액을 소수점 아래까지 보관해 정수 반올림이 누적 수익률 차이에 영향을 주지 않도록 했다. 다음 시가 체결용 자료를 추출할 때 거래 기록 파일의 SHA-256을 확인했다. 날짜별로 현금과 보유 주식의 종가 평가액을 더한 값이 기록된 순자산과 일치하는지도 확인했다. 이 폴더에서 검산에 사용하는 파일의 해시는 체크섬 목록에 있다. [체크섬 목록](data/checksums.json)
+Each `.csv.gz` decompresses to a UTF-8 CSV. The `date` column is a trading day in YYYYMMDD format. All other columns are KRW account values. Columns `share_<seed>` and `won_<seed>` use the same initialization seed. Archived values retain fractional won so rounding to whole won does not affect cumulative return differences.
 
-## 지표 정의와 비교 기준
+For next-open records, the extraction checked the trade files' SHA-256 hashes and verified that daily cash plus the closing value of stock holdings equaled the recorded net asset value. [Verification file checksums](data/checksums.json)
 
-- 각 계좌의 초기 자산은 10억 원이다. 누적수익률은 최종 자산을 초기 자산으로 나눠 1을 뺀 값이다. 최대낙폭은 계좌 평가액이 그때까지의 최고점에서 가장 많이 하락한 비율이다. 비교표에서는 각 실행의 최대낙폭을 평균했다. 실행 간 표준편차는 표본 표준편차(`n − 1`)다.
-- 원 논문에 실린 +84.725%는 저자 다섯 계좌를 재계산한 값이다. 독립 학습 10회에서 나온 +66.31%와 주문 방식 비교용 별도 5시드 기준선 +58.41%는 표본과 난수 통제가 다르다.
-- 종가 체결에서는 같은 시드끼리 수익률 차이를 구한 뒤 대응표본 t 신뢰구간(95%)을 계산했다. 이는 같은 시장에서 모델 초기화에 따라 달라지는 결과를 보여 준다. 다음 시가 체결에서는 다섯 시드를 고정하고 연속된 20거래일을 한 묶음으로 재표집했다. 모든 전략에 같은 날짜를 적용해 20,000회 반복한 뒤, 두 주문 방식의 평균 수익률 차이에 대한 95% 구간을 구했다.
-- 고가주 매수대금 비중은 실행별로 전일 종가 상위 10종목의 매수대금을 전체 매수대금으로 나눈 뒤 다섯 비율을 평균했다. 이 폴더에서는 종목군별 매수대금 합계부터 대조할 수 있다. 개별 종목의 가격과 주문 수량은 모델로 거래를 재현할 때 확인할 수 있다.
+<a name="지표-정의와-비교-기준"></a>
+
+## Metrics and comparisons
+
+- Each account starts with KRW 1 billion. Cumulative return is ending value divided by starting value minus one. Maximum drawdown is the largest percentage decline from a prior account peak. Summary tables average the drawdowns across runs and report the sample standard deviation of cumulative returns (denominator `n − 1`).
+- Recomputing the original paper's five accounts gives +84.725%. The ten independent retraining runs averaged +66.31%. The separate five-seed share-based baseline averaged +58.41%. These groups differ in their samples and how their seeds were controlled.
+- For same-close execution, the 95% paired t interval uses the return differences for matching seeds to measure variation across model initializations on the same market data. For next-open execution, the five seeds stay fixed. The calculation resamples blocks of 20 consecutive trading days 20,000 times, using identical dates across strategies, to estimate the 95% interval for the mean return difference.
+- For each run, the high-price purchase share is the amount spent on the ten stocks with the highest previous close divided by total purchases. The reported share is the mean across the five runs. The grouped totals are available here. Replaying the models yields individual stock prices and order quantities.
