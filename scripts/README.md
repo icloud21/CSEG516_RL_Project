@@ -55,6 +55,8 @@ python3 scripts/download_models.py --group early
 .venv-check/bin/python evidence/verify_replay.py --stage close
 ```
 
+루트의 `evaluate.py`는 시드 84217로도 확인했다. `"$RL_PY" evaluate.py --stage close --seed 84217 --workers 2`로 두 방식의 모델을 다시 선발하고 거래한 결과, 1,134거래일 × 2계좌의 일별 잔액 2,268개가 [보관 계좌](../evidence/data/notebook_close.csv.gz)와 모두 일치했다. 최대 절대 오차는 0원이었고, 누적수익률은 주수 주문 +35.34%, 원화 주문 +131.45%였다.
+
 독립 재학습 10회의 계좌(평균 +66.31%)는 당시의 검증 기록으로 모델을 다시 선발하고 보관된 주문을 재체결해 확인한다. 위에서 전체 묶음을 받았다면 다운로드 단계는 생략할 수 있다.
 
 ```bash
