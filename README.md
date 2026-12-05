@@ -10,8 +10,8 @@ When two stocks receive buy signals of equal strength, should an agent buy the s
 
 | Experiment | Design or result |
 |---|---|
-| Replication | The five published accounts averaged +84.725%. Ten independent training runs averaged +66.31%. [Report, pp. 4 and 7](CSEG516_Report.pdf) |
-| Order sizing | Each rule was trained separately with the same five seeds, 181 inputs, training budget, and risk-triggered liquidation rule. |
+| Replication | Recalculating the five published accounts gave a mean return of +84.725%. Ten independent runs using the authors’ training functions and our reconstructed environment averaged +66.31%. [Published accounts, p. 5](CSEG516_Report.pdf#page=5) · [Independent retraining, p. 8](CSEG516_Report.pdf#page=8) |
+| Order sizing | We trained each rule separately using the same five seeds, 181 inputs and training budget. Both used the same risk-triggered liquidation rule during validation and trading. [Implementation and sources, p. 4](CSEG516_Report.pdf#page=4) |
 | Model selection | Of A2C, PPO2, and DDPG, the model with the highest Sharpe ratio on the preceding 63 trading days traded the next window. [Selections by window and seed (CSV)](evidence/data/next_open_policy_selections.csv) |
 
 ![Separate training for the two order-sizing rules, model selection, and evaluation at the close or next open](diagram.png)
