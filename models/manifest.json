@@ -13,7 +13,7 @@
     {
       "group": "early",
       "filename": "paired-early.zip",
-      "url": "https://github.com/icloud21/CSEG516-KOSPI-Trading/releases/download/report-v1-models/paired-early.zip",
+      "url": "https://github.com/icloud21/CSEG516_RL_Project/releases/download/report-v1-models/paired-early.zip",
       "bytes": 101640532,
       "sha256": "9ab2e12b327c0a498fb7de795730c81442aad3b44a0b3911986941774d1b7f06",
       "unpacked_bytes": 116783207,
@@ -23,7 +23,7 @@
     {
       "group": "late",
       "filename": "paired-late.zip",
-      "url": "https://github.com/icloud21/CSEG516-KOSPI-Trading/releases/download/report-v1-models/paired-late.zip",
+      "url": "https://github.com/icloud21/CSEG516_RL_Project/releases/download/report-v1-models/paired-late.zip",
       "bytes": 118591605,
       "sha256": "72a80013d500b0313600d0576918dd28ec5b301828dc70ef71e71c0839210936",
       "unpacked_bytes": 136321660,
@@ -33,7 +33,7 @@
     {
       "group": "baseline",
       "filename": "baseline-replications.zip",
-      "url": "https://github.com/icloud21/CSEG516-KOSPI-Trading/releases/download/report-v1-models/baseline-replications.zip",
+      "url": "https://github.com/icloud21/CSEG516_RL_Project/releases/download/report-v1-models/baseline-replications.zip",
       "bytes": 137745407,
       "sha256": "a68654670bfe7e673fb1b245ec858a46972df57512ef8457eee4aed5acc7fb9d",
       "unpacked_bytes": 159426017,

@@ -46,7 +46,7 @@ echo '089972b65d28911a22b3c28dd116b09be3bf0288cc456a16d0d7a4624995142b  data/eaa
 
 ## 보관된 모델 받기
 
-추가 지표, 최근 5년 학습, 위험 신호 처리, 종목당 매수 한도, 입력 단위 조정, 초기 NumPy 학습기의 가중치를 실험별로 받을 수 있다. 첫 줄에서 그룹 이름을 확인한 뒤 두 번째 줄과 같이 원하는 실험을 선택한다. 전체를 받으려면 `--group all`을 사용한다. [탐색 모델 릴리스](https://github.com/icloud21/CSEG516-KOSPI-Trading/releases/tag/exploration-v1-models) · [파일별 SHA-256과 실험별 모델 수](model-manifest.json)
+추가 지표, 최근 5년 학습, 위험 신호 처리, 종목당 매수 한도, 입력 단위 조정, 초기 NumPy 학습기의 가중치를 실험별로 받을 수 있다. 첫 줄에서 그룹 이름을 확인한 뒤 두 번째 줄과 같이 원하는 실험을 선택한다. 전체를 받으려면 `--group all`을 사용한다. [탐색 모델 릴리스](https://github.com/icloud21/CSEG516_RL_Project/releases/tag/exploration-v1-models) · [파일별 SHA-256과 실험별 모델 수](model-manifest.json)
 
 ```bash
 python3 scripts/download_exploratory_models.py --list
@@ -62,8 +62,8 @@ python3 scripts/download_exploratory_models.py --group feature-high52
 | `legacy-tf150`, `legacy-table4` | TensorFlow 1.15.0 버전 비교의 후보와 선발 모델, 초기 표 4 재구현의 선발 모델 |
 | `numpy-pilot` | NumPy로 구현한 에이전트의 기준 입력, 수익률 순위, 시가 갭별 선발 모델 |
 
-다운로드 스크립트는 ZIP과 개별 파일의 SHA-256을 확인하고 각 실험 코드가 읽는 위치에 파일을 푼다. 여러 경로에서 같은 가중치를 쓰는 경우가 있어 복원된 경로의 개수는 서로 다른 모델의 개수보다 많다. 학습과 관련된 구간 설정, 선발 기준과 선발 결과도 함께 설치한다. 후보 전체가 저장된 실험과 선발된 정책만 보존한 실험은 위 표에서 구분했다. 보고서의 최종 비교와 독립 기준선 재학습 모델은 별도 릴리스에 있다. [보고서 모델 다운로드](https://github.com/icloud21/CSEG516-KOSPI-Trading/releases/tag/report-v1-models)
+다운로드 스크립트는 ZIP과 개별 파일의 SHA-256을 확인하고 각 실험 코드가 읽는 위치에 파일을 푼다. 여러 경로에서 같은 가중치를 쓰는 경우가 있어 복원된 경로의 개수는 서로 다른 모델의 개수보다 많다. 학습과 관련된 구간 설정, 선발 기준과 선발 결과도 함께 설치한다. 후보 전체가 저장된 실험과 선발된 정책만 보존한 실험은 위 표에서 구분했다. 보고서의 최종 비교와 독립 기준선 재학습 모델은 별도 릴리스에 있다. [보고서 모델 다운로드](https://github.com/icloud21/CSEG516_RL_Project/releases/tag/report-v1-models)
 
 ## 확인 범위
 
-별도 폴더에 소스와 원 논문의 전처리된 패널을 넣고 TensorFlow 1.15.4 CPU 환경에서 주문 한도 검사를 실행했다. 네 지표 모두 2,876거래일 × 211개 입력을 생성했고, 30개 추가 열의 SHA-256은 각각 당시 학습 기록과 일치했다. 탐색 실험의 입력과 저장된 가중치 복원까지 확인했다. 새 학습의 수익률은 위 명령으로 별도로 측정할 수 있다. 저자 코드와 자료를 읽을 때에는 같은 커밋을 사용한다. [Kong·So 공개 연구 자료](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879)
+별도 폴더에 소스와 원 논문의 전처리된 패널을 넣고 TensorFlow 1.15.4 CPU 환경에서 주문 한도 검사를 실행했다. 네 지표 모두 2,876거래일 × 211개 입력을 생성했고, 30개 추가 열의 SHA-256은 각각 당시 학습 기록과 일치했다. 탐색 실험의 입력과 저장된 가중치 복원까지 확인했다. 새 학습의 수익률은 위 명령으로 별도로 측정할 수 있다. 저자 코드와 자료를 읽을 때에는 같은 커밋을 사용한다. [기준 연구의 공개 코드·데이터](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879)

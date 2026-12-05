@@ -19,11 +19,17 @@ python evidence/verify_report.py --check-author-files
 
 마지막 줄에 `All report checks passed.`가 표시되면 계산 결과가 보고서의 반올림 자릿수에서 일치한 것이다. 파일 해시, 거래일 수, 계좌 열, 계산 결과 중 하나라도 검사를 통과하지 못하면 실패 항목을 표시하고 종료한다.
 
+## 시드별 결과표
+
+종가 체결 1개 조건과 다음 시가 체결 2개 조건을 각각 같은 시드 5쌍으로 비교했다. 한 행에서 주수 주문과 원화 주문의 누적수익률(%)과 최대낙폭(%)을 확인할 수 있다. `won_minus_share_pp`는 같은 시드에서 원화 주문 수익률에서 주수 주문 수익률을 뺀 값(%p)이다. 날짜는 실제 평가에 사용한 첫날과 마지막 날이다. [시드별 결과 CSV](../reports/paired-seed-results.csv)
+
+표를 다시 만들려면 저장소 루트에서 `python evidence/export_seed_results.py`를 실행한다.
+
 ## 자료의 출처
 
 | 공개 자료 | 계좌 또는 금액의 출처 | 수치 계산에 쓰는 관측값 |
 |---|---|---|
-| [author_endpoints.csv](data/author_endpoints.csv), [author_blob_ids.csv](data/author_blob_ids.csv) | [Kong·So 원 논문 표 4](https://doi.org/10.3390/app13010633)와 [저자 저장소의 계좌 기록](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879/resultss) | 5회 각각의 시작 자산과 2020년 8월 13일·14일의 평가액, 원본 90개 파일의 Git 식별자. 실행 번호 1–5는 저자의 반복 순서다. |
+| [author_endpoints.csv](data/author_endpoints.csv), [author_blob_ids.csv](data/author_blob_ids.csv) | [기준 연구의 표 4](https://doi.org/10.3390/app13010633)와 [저자 저장소의 계좌 기록](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879/resultss) | 5회 각각의 시작 자산과 2020년 8월 13일·14일의 평가액, 원본 90개 파일의 Git 식별자. 실행 번호 1–5는 저자의 반복 순서다. |
 | [independent_close.csv.gz](data/independent_close.csv.gz) | 저자 학습 함수로 이 프로젝트에서 독립 실행한 두 묶음(`author_results`, `author_results_tf154_cpu_repeat`)의 실행별 `daily.csv` | 최초 5회와 두 번째 5회의 일별 평가액. 저자 실행과 짝을 이루는 시드는 공개 자료에서 확인할 수 없다. |
 | [notebook_close.csv.gz](data/notebook_close.csv.gz) | [종가 체결 스크립트](../Project/post2020/paired_order_training/notebook_calendar.py)로 저장된 모델에서 다시 생성한 일별 계좌 | 두 주문 방식 × 같은 시드 5쌍의 일별 평가액. 저자 공개 계좌 기간 2016.01.05–2020.08.14, 1,134행. |
 | `data/open_{early,late}_10bp.csv.gz` | 다음 시가 체결 재평가에서 저장한 각 `seed_*.npz`의 `dates`, `nav` 및 초기 동일금액 매수 후 보유 계좌 | 논문 기간(2016.01.04–2020.08.13) 1,134거래일, 후속 기간(2020.09.01–2025.12.30) 1,307거래일. 매수·매도 편도 0.10%. |

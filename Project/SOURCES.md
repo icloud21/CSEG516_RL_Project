@@ -1,6 +1,6 @@
 # 실험 코드와 데이터의 출처
 
-Kong과 So의 한국 30종목 연구가 공개한 노트북, 전처리 데이터, 학습 함수 및 계좌 기록을 기준으로 삼았다. 저자의 실제 기록, 저자 구현을 복원한 독립 학습, 이 프로젝트에서 학습한 비교 모델은 각기 다른 계좌다. [논문](https://doi.org/10.3390/app13010633) · [고정한 저자 저장소](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879)
+한국 30종목 기준 실험은 Minseok Kong & Jungmin So (2023), *Empirical Analysis of Automated Stock Trading Using Deep Reinforcement Learning*의 표 4를 따른다. 저자들이 공개한 노트북, 전처리 데이터, 학습 함수와 계좌 기록을 사용했다. 저자의 공개 계좌, 독립 재학습 계좌, 주문 방식 비교에 사용한 계좌는 각각 별도로 집계했다. [논문 원문](https://doi.org/10.3390/app13010633) · [저자 코드와 데이터의 고정 버전](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879)
 
 - `paper_reproduction/recheck/run_author_driver.py`는 공개 학습 함수와 노트북을 저자 저장소에서 내려받아 Git blob 해시를 확인한다. `paper_reproduction/restore_env.py`는 거래 규칙과 계좌 상태를 복원한 구현이다.
 - `post2020/half_risk/paper/paired_training/train.py`와 `post2020/paired_order_training/train_late.py`는 동일한 시드·학습 예산으로 주수 주문과 원화 주문을 비교한다. `fold_calendar.json`은 각 학습 구간, 검증·거래일 및 위험 문턱을 기록한다. 기존 프로젝트의 다른 실행 폴더가 없어도 학습할 수 있도록 이 입력을 분리했다.
