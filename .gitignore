@@ -15,3 +15,6 @@ Project/**/results/
 Project/post2020/paired_order_training/results/*
 !Project/post2020/paired_order_training/results/order_pipeline_comparison.json
 Project/post2020/paired_order_training/next_open/celltrion*.txt
+Project/post2020/paired_order_training/cost_sensitivity/results.json
+Project/post2020/paired_order_training/cost_sensitivity/replayed_30bp.json
+Project/post2020/paired_order_training/cost_sensitivity/replayed_30bp/

@@ -6,7 +6,7 @@
 
 [보고서 읽기 (PDF)](reports/kospi-rl-order-sizing.pdf) · [편집 가능한 PowerPoint](reports/kospi-rl-order-sizing.pptx) · [학습 모델 다운로드](https://github.com/icloud21/kospi-rl-order-sizing/releases/tag/report-v1-models)
 
-시가 갭·거래량·52주 고점 지표, 주문 중앙값, 매수 한도, 최근 5년 학습 등 주제 선정 과정에서 수행한 실험도 공개했다. [탐색 실험 코드와 실행 예시](experiments/README.md)
+시가 갭·거래량·52주 고점 지표, 주문 중앙값, 매수 한도, 최근 5년 학습 등 주제 선정 과정에서 수행한 실험도 공개했다. 탐색 실험용 가중치 2,765개는 별도 릴리스에서 필요한 조건만 골라 받을 수 있다. [탐색 실험 코드와 실행 예시](experiments/README.md) · [탐색 실험 모델 다운로드](https://github.com/icloud21/kospi-rl-order-sizing/releases/tag/exploration-v1-models)
 
 ## 무엇을 재현하는가
 
@@ -22,7 +22,7 @@
 
 ## 1. 보고서 수치를 빠르게 검산하기
 
-아래 명령은 Bash 기준이다. 새 가상환경에서 NumPy를 설치하고, 동봉된 일별 계좌 기록으로 누적수익률, 표준편차, 최대낙폭과 신뢰구간을 다시 계산한다. TensorFlow와 모델 다운로드 없이 실행할 수 있다.
+아래 명령은 Bash 기준이다. 새 가상환경에서 NumPy를 설치하고, 동봉된 일별 계좌 기록으로 누적수익률, 표준편차, 최대낙폭과 신뢰구간을 다시 계산한다. TensorFlow와 모델 다운로드 없이 실행할 수 있다. 독립 검산에 사용한 버전은 Python 3.12.3과 NumPy 2.5.5다.
 
 ```bash
 git clone https://github.com/icloud21/kospi-rl-order-sizing.git

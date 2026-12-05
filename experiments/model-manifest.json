@@ -1,0 +1,210 @@
+{
+  "release": "exploration-v1-models",
+  "index": "model-paths.csv.gz",
+  "index_sha256": "2832eda8e8e225b4504b2a02ad2ddd74e9023bf14054a62f91e5b69d73cf021f",
+  "groups": {
+    "feature-gap": {
+      "description": "당일 시가 갭",
+      "model_paths": 360,
+      "model_blobs": 270,
+      "supporting_paths": 191
+    },
+    "feature-rank": {
+      "description": "전일 수익률 순위",
+      "model_paths": 360,
+      "model_blobs": 270,
+      "supporting_paths": 191
+    },
+    "feature-volume": {
+      "description": "전일 거래량 신호",
+      "model_paths": 360,
+      "model_blobs": 270,
+      "supporting_paths": 191
+    },
+    "feature-high52": {
+      "description": "52주 최고 종가 근접도",
+      "model_paths": 360,
+      "model_blobs": 270,
+      "supporting_paths": 191
+    },
+    "window5y": {
+      "description": "최근 5년 원화 주문 재학습",
+      "model_paths": 270,
+      "model_blobs": 270,
+      "supporting_paths": 450
+    },
+    "stream-post2020": {
+      "description": "후속 기간 독립 정책 15개 스트림",
+      "model_paths": 315,
+      "model_blobs": 315,
+      "supporting_paths": 316
+    },
+    "scale181": {
+      "description": "181개 관측값의 단위 조정",
+      "model_paths": 105,
+      "model_blobs": 105,
+      "supporting_paths": 106
+    },
+    "risk-and-caps": {
+      "description": "위험 시 절반·전량 매도, 추세·원화 주문, 종목별 한도",
+      "model_paths": 945,
+      "model_blobs": 420,
+      "supporting_paths": 842
+    },
+    "legacy-tf150": {
+      "description": "TensorFlow 1.15.0 버전 민감도",
+      "model_paths": 360,
+      "model_blobs": 270,
+      "supporting_paths": 191
+    },
+    "legacy-table4": {
+      "description": "초기 Table 4 환경 재구현 시 선발된 정책",
+      "model_paths": 90,
+      "model_blobs": 90,
+      "supporting_paths": 191
+    },
+    "numpy-pilot": {
+      "description": "초기 NumPy 에이전트의 기준·수익률 순위·시가 갭",
+      "model_paths": 270,
+      "model_blobs": 270,
+      "supporting_paths": 305
+    }
+  },
+  "assets": [
+    {
+      "filename": "feature-gap-01.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/feature-gap-01.zip",
+      "bytes": 41774771,
+      "sha256": "04157e483de0b60f5d8efeb04fe61e3699a6f5cb3ae8166b28474bd5acd85c26",
+      "blobs": 332
+    },
+    {
+      "filename": "feature-gap-02.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/feature-gap-02.zip",
+      "bytes": 15608038,
+      "sha256": "5bbddb2893665bccffa7d11a385ed075180a79804cc7cc89b37f0ce9c19168d9",
+      "blobs": 125
+    },
+    {
+      "filename": "feature-rank-01.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/feature-rank-01.zip",
+      "bytes": 41762555,
+      "sha256": "dedb955231559684c682df7bd25a9ee3c8b5aca33d72219757cd0e938713e1f5",
+      "blobs": 332
+    },
+    {
+      "filename": "feature-rank-02.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/feature-rank-02.zip",
+      "bytes": 15602797,
+      "sha256": "c4b22cb394eaf4cf915b5eca73917ff1fd08781d9af4d8d265ba3f216464561b",
+      "blobs": 125
+    },
+    {
+      "filename": "feature-volume-01.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/feature-volume-01.zip",
+      "bytes": 41772939,
+      "sha256": "87aab87fabcdee2962b75ebd7075487b7a92367d29b529fa247399ccbf4ec70c",
+      "blobs": 332
+    },
+    {
+      "filename": "feature-volume-02.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/feature-volume-02.zip",
+      "bytes": 15628706,
+      "sha256": "11d42c0cd59046f8d7c8856523a55cfc8a406dfe80ea1558833c68e68ffe1105",
+      "blobs": 125
+    },
+    {
+      "filename": "feature-high52-01.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/feature-high52-01.zip",
+      "bytes": 41753725,
+      "sha256": "edf23c007cfd1ed76be3a0a17418ef00bfa54080bd97aec380662776b8b53130",
+      "blobs": 332
+    },
+    {
+      "filename": "feature-high52-02.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/feature-high52-02.zip",
+      "bytes": 15632509,
+      "sha256": "a99800755bf5cfaffc3e144b4f4960d6e201ccf303f940a92aea928e9b0e0668",
+      "blobs": 125
+    },
+    {
+      "filename": "window5y-01.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/window5y-01.zip",
+      "bytes": 41950037,
+      "sha256": "0524e7479066fa1a9fcda2d6112039e3ceec28f8717552728b506948ba099b21",
+      "blobs": 592
+    },
+    {
+      "filename": "window5y-02.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/window5y-02.zip",
+      "bytes": 9070219,
+      "sha256": "fed158ed5a9286991d64cc7db9be67d4d3741ab2dabcbab45b817a353ec3135c",
+      "blobs": 128
+    },
+    {
+      "filename": "stream-post2020-01.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/stream-post2020-01.zip",
+      "bytes": 41862146,
+      "sha256": "175eecc9c5905be31b28fdfab9b2f31ca706473f12cc17121b7479b193fcc390",
+      "blobs": 433
+    },
+    {
+      "filename": "stream-post2020-02.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/stream-post2020-02.zip",
+      "bytes": 20171607,
+      "sha256": "08c88f79fdcc27c4c9aa56488456201de3afe36dca5f18f03fdefe9b3ff78aa7",
+      "blobs": 198
+    },
+    {
+      "filename": "scale181-01.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/scale181-01.zip",
+      "bytes": 20757600,
+      "sha256": "1398a05abd5c2dc43cf68a0a262d53d442d1d10e6b05c9ac57fa6431e4d02ee1",
+      "blobs": 211
+    },
+    {
+      "filename": "risk-and-caps-01.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/risk-and-caps-01.zip",
+      "bytes": 41879321,
+      "sha256": "6dc26d5bcd5cecb04c2a5d9ce5906213ba9de30153d237e4d3fbd9f525535f86",
+      "blobs": 353
+    },
+    {
+      "filename": "risk-and-caps-02.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/risk-and-caps-02.zip",
+      "bytes": 31274090,
+      "sha256": "2941a09f34bd1f68295b3fdeb0c799fa318072060d9abef66bf184fe055c6190",
+      "blobs": 854
+    },
+    {
+      "filename": "legacy-tf150-01.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/legacy-tf150-01.zip",
+      "bytes": 41936070,
+      "sha256": "89b0b3376bfb62b9871be075cdb57102063710b72a0ae07e1c5ca891a58716d8",
+      "blobs": 367
+    },
+    {
+      "filename": "legacy-tf150-02.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/legacy-tf150-02.zip",
+      "bytes": 10301434,
+      "sha256": "de996ad6917f2eb483ec426e374ba3528201c8a996f25d9401ad963bb3f42bc5",
+      "blobs": 90
+    },
+    {
+      "filename": "legacy-table4-01.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/legacy-table4-01.zip",
+      "bytes": 19062592,
+      "sha256": "70f69a9cfafdb7d916b8e9234e5035d32271ac2f1ab702710c5eb10aa5fc3b12",
+      "blobs": 277
+    },
+    {
+      "filename": "numpy-pilot-01.zip",
+      "url": "https://github.com/icloud21/kospi-rl-order-sizing/releases/download/exploration-v1-models/numpy-pilot-01.zip",
+      "bytes": 20299476,
+      "sha256": "29242518b262b153249d64eac9b000bfa0ef2d247d786d8bb4d5ed101c68f2e9",
+      "blobs": 575
+    }
+  ],
+  "unique_models": 2765,
+  "total_model_paths": 3795
+}

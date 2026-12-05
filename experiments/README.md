@@ -21,18 +21,36 @@ RL_PY="${XDG_CACHE_HOME:-$HOME/.cache}/kospi-paper-sb2/author37/bin/python"
 "$RL_PY" Project/post2020/half_risk/won_cap20/check_environment.py
 ```
 
-아래 명령은 종목별 52주 최고 종가 근접도 하나를 추가한 후 5개 계좌를 처음부터 학습한다. 다른 지표를 시험하려면 `high52` 두 곳을 각각 `gap`, `rank`, `volume` 중 하나로 바꾸면 된다. 각 조건의 결과는 별도 폴더에 저장된다. 이 단계의 원본 저자 학습 함수는 난수 시드를 지정하지 않아, 재학습할 때마다 수익률이 달라질 수 있다.
+아래 명령은 종목별 52주 최고 종가 근접도 하나를 추가한 후 5개 계좌를 처음부터 학습한다. 다른 지표를 시험하려면 `high52` 두 곳을 각각 `gap`, `rank`, `volume` 중 하나로 바꾸면 된다. 새 학습 결과는 `training-output` 디렉터리에 저장한다. 이 단계의 원본 저자 학습 함수는 난수 시드를 지정하지 않아, 재학습할 때마다 수익률이 달라질 수 있다.
 
 ```bash
 python3 scripts/prepare_data.py --period early
 CHECK=Project/paper_reproduction/recheck
-"$RL_PY" "$CHECK/run_author_driver.py" --feature high52 --output "$CHECK/features_tf154/high52"
+"$RL_PY" "$CHECK/run_author_driver.py" --feature high52 --output training-output/features/high52
 ```
 
 입력 자체를 원시 종가·시가·거래량으로 따로 검산하는 코드도 있다. 이때는 저자 원시 파일 `data/eaastudrl/kospi_30_2009_2020.csv`가 추가로 필요하다. 실험에서 확인한 SHA-256은 `089972b65d28911a22b3c28dd116b09be3bf0288cc456a16d0d7a4624995142b`다. 일부 비교·그림 스크립트는 여러 실험을 완료한 후 생성되는 시드별 계좌, 구간별 선발 기록, 비교표를 읽는다. 예를 들어 `compare_volume.py`는 입력 대조군을 먼저 집계한 `features_tf154/comparison.json`을 사용한다.
 
-## 모델과 확인 범위
+## 보관된 모델 받기
 
-보고서의 재생용 모델은 원 논문 기간·후속 기간의 주수/원화 주문 후보와 독립 기준선 두 묶음을 대상으로 한다. 다른 입력 차원, 최근 5년만 학습한 정책, 초기 NumPy 정책, 초기 15개 스트림 등을 사용하는 탐색 스크립트는 자체 학습 결과를 각 경로에 생성해야 한다. [모델 다운로드와 구성](../README.md)
+추가 지표, 최근 5년 학습, 위험 신호 처리, 종목당 매수 한도, 입력 단위 조정, 초기 NumPy 학습기의 가중치를 실험별로 받을 수 있다. 첫 줄에서 그룹 이름을 확인한 뒤 두 번째 줄과 같이 원하는 실험을 선택한다. 전체를 받으려면 `--group all`을 사용한다. [탐색 모델 릴리스](https://github.com/icloud21/kospi-rl-order-sizing/releases/tag/exploration-v1-models) · [자산별 SHA-256과 그룹별 개수](model-manifest.json)
 
-배포 전 별도 폴더에 소스와 원 논문의 전처리된 패널만 넣고 TensorFlow 1.15.4 CPU 환경에서 주문 한도 검사를 실행했다. 네 지표 모두 2,876거래일 × 211개 입력을 생성했고, 30개 추가 열의 SHA-256은 각각 당시 학습 기록과 일치했다. 탐색 실험 전체를 새로 학습해 과거 수익률과 일대일로 비교한 것은 아니다. 원 논문의 모델과 환경을 읽는 코드는 고정 버전의 저자 저장소를 참조한다. [Kong·So 공개 연구 자료](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879)
+```bash
+python3 scripts/download_exploratory_models.py --list
+python3 scripts/download_exploratory_models.py --group feature-high52
+```
+
+| 그룹 | 복원되는 가중치 |
+|---|---|
+| `feature-gap`, `feature-rank`, `feature-volume`, `feature-high52` | 그룹마다 지표 하나, 5회 × 18구간 × 3후보와 각 구간의 선발 파일 |
+| `window5y` | 최근 5년 학습, 5개 시드 × 18구간 × 3후보 |
+| `stream-post2020`, `scale181` | 후속 기간 15개 스트림에서 선발한 모델, 입력 단위를 조정한 5개 스트림에서 선발한 모델 |
+| `risk-and-caps` | 후속 기간의 절반·전량 매도, 추세 필터, 원화 주문, 20% 한도 실험의 후보 및 선발 파일 |
+| `legacy-tf150`, `legacy-table4` | TensorFlow 1.15.0 버전 비교의 후보와 선발 모델, 초기 표 4 재구현의 선발 모델 |
+| `numpy-pilot` | NumPy로 구현한 에이전트의 기준 입력, 수익률 순위, 시가 갭별 선발 모델 |
+
+설치기는 ZIP과 개별 파일의 SHA-256을 확인하고 스크립트가 기대하는 경로에 복원한다. 같은 가중치를 여러 경로에서 참조한 경우도 복원하므로 파일 경로 개수와 고유 모델 파일 개수에는 차이가 있다. 학습과 관련된 구간 설정, 선발 기준과 선발 결과도 함께 설치한다. 후보 전체가 저장된 실험과 선발된 정책만 보존한 실험은 위 표에서 구분했다. 보고서의 최종 비교와 독립 기준선 재학습 모델은 [메인 README의 보고서 전용 모델](../README.md)에서 받을 수 있다.
+
+## 확인 범위
+
+별도 폴더에 소스와 원 논문의 전처리된 패널을 넣고 TensorFlow 1.15.4 CPU 환경에서 주문 한도 검사를 실행했다. 네 지표 모두 2,876거래일 × 211개 입력을 생성했고, 30개 추가 열의 SHA-256은 각각 당시 학습 기록과 일치했다. 이 배포에서 탐색 실험은 기존 가중치의 복원과 입력 검산을 확인했다. 처음부터 다시 학습할 때의 수익률은 별도로 측정할 수 있다. 원 논문의 모델과 환경을 읽는 코드는 고정 버전의 저자 저장소를 참조한다. [Kong·So 공개 연구 자료](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879)
