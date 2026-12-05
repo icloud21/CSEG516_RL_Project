@@ -1,6 +1,7 @@
 {
   "author_blob_ids.csv": "cd1400a77d7ec5a8e8ff92aa12b876212cd851cc812773a242356c827719ea77",
   "author_endpoints.csv": "d04f17096b645fda67c6f55c3febbbe1d85565c8decb38914ba9ade9e8133705",
+  "early_strict_endpoints.csv": "15d8d855c634bc3f3c21ba0a24552bea69a575f855287a6f1a4f7a5d42d63f89",
   "independent_close.csv.gz": "0cf2982934ebeaf6f0bab128bf9a94a1aa48d73a1e0a4788650a3f6edd6b07ff",
   "notebook_close.csv.gz": "a454c7c05cdc36ee86e4b7f8ede6b7b52f6aa9c050fe33e7ed28b46462aadae5",
   "open_early_10bp.csv.gz": "7211c8d0cf4505926c9080c5e4c23347e309d6e9e8c3cc96de320a17e22e596e",

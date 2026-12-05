@@ -133,6 +133,19 @@ def seed_statistics(nav, label, report):
         expectation(label + " paired t 95% CI (pp)", [diffs.mean()-radius, diffs.mean()+radius], report["ci"])
 
 
+def check_celltrion_sensitivity():
+    accounts = rows(DATA / "early_strict_endpoints.csv")
+    check([int(row["seed"]) for row in accounts] == SEEDS, "Missing Celltrion sensitivity seed")
+    columns = ("initial_nav_krw", "share_final_nav_krw", "won_final_nav_krw")
+    initial, shares, won = np.array([[float(row[column]) for column in columns] for row in accounts]).T
+    check((initial == START).all() and (shares > 0).all() and (won > 0).all(), "Invalid strict account endpoints")
+    differences = 100 * (won - shares) / initial
+    expectation("Celltrion raw-volume rule: paired difference (pp)", differences.mean(), 48.10)
+    wins = np.count_nonzero(differences > 0)
+    check(wins == 5, "Unexpected win count under the raw-volume rule")
+    print("Celltrion raw-volume rule: improved pairs          %d/%d" % (wins, len(accounts)))
+
+
 def market_time_interval(log_returns, block=20, draws=20000):
     """Collect a full date-path of synchronous circular blocks for all ten arms."""
     n, k = log_returns.shape
@@ -165,15 +178,16 @@ def run_tests(online):
                 [58.38, 74.25, 66.31])
     expectation("Independent TF groups: sample SD (pp)",
                 [independent_gains[:5].std(ddof=1), independent_gains[5:].std(ddof=1)], [34.68, 7.06])
+    expectation("Independent TF runs: ten-run sample SD (pp)", independent_gains.std(ddof=1), 25.04)
     _, close_nav = trajectories("notebook_close", "notebook", PAIR_COLS)
     seed_statistics(close_nav, "Notebook close", dict(mean=[58.41,104.36], gain=45.95,
                     mdd=[-33.24,-34.72], sd=[14.09,20.84], ci=[7.32,84.58]))
 
     reference = {
-        "early": dict(mean=[60.49,107.25], gain=46.76, sd=[19.84,21.79], mdd=[-33.20,-34.96],
+        "early": dict(mean=[60.49,107.25], gain=46.76, sd=[19.84,21.79], ci=[1.93,91.60], mdd=[-33.20,-34.96],
                       hold=67.61, sharpe=[0.66,1.06], yearly=(5,5), time=[-21.10,150.98],
                       high=[73.62,31.50], fee=dict(mean=[51.69,91.45], gain=39.76)),
-        "late": dict(mean=[10.72,38.41], gain=27.70, sd=[17.58,10.99], mdd=[-29.51,-23.62],
+        "late": dict(mean=[10.72,38.41], gain=27.70, sd=[17.58,10.99], ci=[5.56,49.83], mdd=[-29.51,-23.62],
                      hold=90.04, sharpe=[0.20,0.52], yearly=(5,6), time=[-9.82,73.09],
                      high=[68.47,30.42], fee=dict(mean=[7.96,34.51], gain=26.55))
     }
@@ -208,6 +222,7 @@ def run_tests(online):
         expectation(label + " highest 10 buy shares (%)", high, ref["high"])
         _, fee_nav = trajectories("open_" + period + "_30bp", period, PAIR_COLS)
         seed_statistics(fee_nav, label + " fee 0.30%", ref["fee"])
+    check_celltrion_sensitivity()
 
 
 if __name__ == "__main__":

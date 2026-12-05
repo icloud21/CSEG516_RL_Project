@@ -63,7 +63,7 @@ Initial capital was KRW 1 billion. Each trade incurred a fee of 0.10% of its val
 |---|---|
 | Cumulative return and paired difference | Final gain or loss as a percentage of initial capital. For each seed, subtract the share-based return from the KRW-based return, in percentage points (pp). |
 | Run-to-run variation and drawdown | Sample standard deviation of returns across five seeds, and the mean of the five accounts’ maximum peak-to-trough declines. |
-| 95% confidence interval | Paired t interval for trades at the same day's close. For trades at the next open, 20,000 bootstrap samples of 20-trading-day blocks. |
+| 95% confidence interval | A paired t interval across five seeds for each comparison. For next-open trades, a second interval uses 20,000 bootstrap samples of 20-trading-day blocks shared by both strategies. |
 
 [Metric definitions and verification data](evidence/README.md)
 
