@@ -31,20 +31,13 @@ def initialize():
     replay.OUT = RESULTS
 
 
-def run(task):
-    period, scenario, arm, seed = task
-    receipt = RESULTS / (period + "_" + scenario) / arm / ("seed_%d.json" % seed)
-    if not receipt.exists():
-        replay.run_task(task)
-
-
 def main():
     primary = replay.read(summarize.RESULTS / "summary.json")["primary_cases"]
     tasks = [(*case.split("_"), arm, seed) for case in primary.values() for seed in replay.SEEDS
              for arm in ("share", "won")]
     with ProcessPoolExecutor(int(os.getenv("KOSPI_REPLAY_WORKERS", "5")), mp_context=multiprocessing.get_context("spawn"),
                              initializer=initialize) as pool:
-        list(pool.map(run, tasks))
+        list(pool.map(replay.run_task, tasks))
 
     tape = summarize.reference_prices()
     baseline = summarize.RESULTS

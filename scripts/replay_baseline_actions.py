@@ -12,7 +12,7 @@ PAPER = ROOT / "Project/paper_reproduction"
 CHECK = PAPER / "recheck"
 sys.path[:0] = [str(CHECK), str(PAPER)]
 from restore_env import PaperEnv
-from compare_baselines import candidate_files
+from compare_baselines import check_model_files
 from run_author_driver import digest
 from selection_diagnosis import select
 from verify_feature_inputs import market_from_published_panel
@@ -25,13 +25,13 @@ def main():
         report = list(csv.DictReader(stream))
     returns = []
     for batch, bank in enumerate(("author_results", "author_results_tf154_cpu_repeat"), 1):
+        check_model_files(CHECK / bank)
         for run in range(1, 6):
             previous, dates, nav = None, [], []
             for fold in range(1, 19):
                 directory = CHECK / bank / ("run_%02d" % run) / ("fold_%02d" % fold)
                 record = json.loads((directory / "fold.json").read_text())
-                files = candidate_files(directory.parent, record)
-                if (digest(files[record["winner"]]) != digest(directory / "selected.zip") or
+                if (digest(directory / "selected.zip") != record["selected_sha256"] or
                         digest(directory / "path.npz") != record["path_sha256"]):
                     raise ValueError("The saved model or action file differs at " + str(directory))
                 days = record["trade_dates"]
