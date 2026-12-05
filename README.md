@@ -1,10 +1,10 @@
-# KOSPI 30종목 강화학습 매매에서 주문 단위가 수익률에 미치는 영향
+# Order Sizing for KOSPI Trading
 
 서강대학교 **CSEG516 강화학습개론 (RL)** · 이채운
 
-Kong과 So(2023)의 강화학습 매매 실험을 재현하고, 같은 매수 신호에 **같은 주식 수**를 주문할 때와 **비슷한 원화 금액**을 주문할 때의 누적수익률을 비교했다.
+Kong과 So(2023)의 KOSPI 30종목 강화학습 매매 실험을 재현했다. 같은 매수 신호에 대해 **주식 수를 맞출 때**와 **투자 금액을 맞출 때** 누적수익률이 어떻게 달라지는지 비교했다.
 
-[보고서 PDF](reports/kospi-rl-order-sizing.pdf) · [제출용 PPTX](reports/kospi-rl-order-sizing.pptx) · [학습 모델 다운로드](https://github.com/icloud21/kospi-rl-order-sizing/releases/tag/report-v1-models)
+[보고서 PDF](reports/kospi-rl-order-sizing.pdf) · [제출용 PPTX](reports/kospi-rl-order-sizing.pptx) · [학습 모델 다운로드](https://github.com/icloud21/CSEG516-KOSPI-Trading/releases/tag/report-v1-models)
 
 ## 주요 결과
 
@@ -19,8 +19,8 @@ Kong과 So(2023)의 강화학습 매매 실험을 재현하고, 같은 매수 �
 공개된 일별 계좌로 보고서 수치를 확인하려면 Linux 또는 WSL2에서 Python 3.10 이상으로 실행한다.
 
 ```bash
-git clone https://github.com/icloud21/kospi-rl-order-sizing.git
-cd kospi-rl-order-sizing
+git clone https://github.com/icloud21/CSEG516-KOSPI-Trading.git
+cd CSEG516-KOSPI-Trading
 python3 -m venv .venv-check
 .venv-check/bin/python -m pip install numpy
 .venv-check/bin/python evidence/verify_report.py

@@ -3,8 +3,8 @@
 아래 명령은 Linux x86-64 또는 WSL2 Ubuntu의 Bash에서 실행한다. 저장소를 복제한 뒤 모든 명령을 저장소 루트에서 실행한다.
 
 ```bash
-git clone https://github.com/icloud21/kospi-rl-order-sizing.git
-cd kospi-rl-order-sizing
+git clone https://github.com/icloud21/CSEG516-KOSPI-Trading.git
+cd CSEG516-KOSPI-Trading
 ```
 
 ## 보고서 수치와 그래프
@@ -35,7 +35,7 @@ RL_PY="${XDG_CACHE_HOME:-$HOME/.cache}/kospi-paper-sb2/author37/bin/python"
 
 ## 저장 모델로 거래 재현
 
-`prepare_data.py`는 Kong·So의 원 논문 기간 자료와 네이버 후속 시세로 입력 데이터를 구성하고 해시를 대조한다. `download_models.py`는 이 프로젝트의 학습 모델과 선발 기록을 내려받고 SHA-256을 확인한다. [코드·데이터 출처](../Project/SOURCES.md) · [후속 데이터 전처리](../data/post2020/metadata.json) · [학습 모델 다운로드](https://github.com/icloud21/kospi-rl-order-sizing/releases/tag/report-v1-models) · [모델 체크섬](../models/manifest.json)
+`prepare_data.py`는 Kong·So의 원 논문 기간 자료와 네이버 후속 시세로 입력 데이터를 구성하고 해시를 대조한다. `download_models.py`는 이 프로젝트의 학습 모델과 선발 기록을 내려받고 SHA-256을 확인한다. [코드·데이터 출처](../Project/SOURCES.md) · [후속 데이터 전처리](../data/post2020/metadata.json) · [학습 모델 다운로드](https://github.com/icloud21/CSEG516-KOSPI-Trading/releases/tag/report-v1-models) · [모델 체크섬](../models/manifest.json)
 
 두 기간 전체를 재현하려면 다음 명령을 실행한다. 마지막 명령은 새로 생성한 종가 체결·다음 시가 체결·비용 변경 계좌의 일별 잔액을 보관 기록과 대조한다.
 
