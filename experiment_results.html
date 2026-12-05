@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOSPI 30종목 주문 단위별 실험 결과</title><style>
+:root { color-scheme: light; --ink: #172f35; --muted: #435c63; --line: #c7d5d4; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7f4; color: var(--ink); font: 16px/1.65 "Malgun Gothic", sans-serif; word-break: keep-all; }
+main { width: min(100%, 940px); margin: auto; padding: 44px 28px 60px; }
+header { padding-bottom: 12px; border-bottom: 3px solid #176256; }
+h1, h2 { margin: 0; line-height: 1.35; letter-spacing: -.035em; }
+h1 { font-size: clamp(26px, 5vw, 38px); }
+h2 { font-size: 23px; }
+section { padding: 28px 0 8px; }
+p { margin: 10px 0; }
+.meta, .note { color: var(--muted); font-size: 14px; }
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+caption { text-align: left; padding: 0 0 7px; font-weight: 700; }
+th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child { text-align: left; }
+thead th { background: #e2ece7; font-weight: 600; }
+tbody th { font-weight: 500; }
+details { padding: 9px 12px; border: 1px solid var(--line); border-radius: 5px; background: #fff; }
+summary { color: #14574f; font-weight: 700; cursor: pointer; }
+footer { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 10px; }
+@media (max-width: 600px) { main { padding: 24px 14px 36px; } th, td { padding: 7px; } }
+@media print { body { background: white; } main { width: 100%; padding: 0; } section { break-inside: avoid; } }
+</style></head>
+<body><main><header><h1>KOSPI 30종목 주문 단위별 실험 결과</h1>
+<p>같은 강도의 신호로 같은 주식 수를 주문하는 전략과 비슷한 원화 금액을 주문하는 전략을 비교했다.
+각 전략은 초기 자산 10억 원에서 시작했고, 매수와 매도 때 각각 거래대금의 0.10%를 차감했다.</p></header>
+<section><h2>논문 표 4의 재현</h2><p>저자가 공개한 계좌는 종가를 기준으로 2016.01.05부터 2020.08.14까지 집계했다.
+공개 자료로 당시 모델 가중치와 초기 난수 상태, 한국 거래 환경 구현 전체를 확인할 수 없었다.
+독립 재학습에서는 공개 학습 함수와 복원한 거래 환경을 사용했다.
+주문 방식 비교에는 별도로 같은 시드 다섯 개를 사용했다.</p><div class="table-wrap"><table><caption>종가 체결 계좌의 누적수익률</caption><thead><tr><th scope="col">계좌</th><th scope="col">실행 수</th><th scope="col">평균 (%)</th><th scope="col">표본 표준편차 (%p)</th></tr></thead><tbody><tr><th scope="row">저자가 공개한 계좌</th><td>5</td><td>+84.725</td><td>17.97</td></tr><tr><th scope="row">독립 재학습</th><td>10</td><td>+66.31</td><td>25.04</td></tr><tr><th scope="row">주문 단위 비교용 주수 주문</th><td>5</td><td>+58.41</td><td>14.09</td></tr></tbody></table></div></section>
+<section><h2>원 논문 기간 · 당일 종가 체결</h2><p class="meta">2016.01.05 – 2020.08.14 · 1,134거래일</p>
+<div class="table-wrap"><table><caption>전략별 성과</caption><thead><tr><th scope="col">전략</th><th scope="col">평균 누적수익률 (%)</th><th scope="col">표본 표준편차 (%p)</th><th scope="col">평균 최대낙폭 (%)</th></tr></thead><tbody><tr><th scope="row">주수 주문</th><td>+58.41</td><td>14.09</td><td>−33.24</td></tr><tr><th scope="row">원화 주문</th><td>+104.36</td><td>20.84</td><td>−34.72</td></tr></tbody></table></div><p>같은 시드 5쌍 중 <strong>5쌍</strong>에서 원화 주문의 수익률이 높았다.
+평균 수익률 차이는 <strong>+45.95%p</strong>였다.</p>
+<p class="note">다섯 시드의 대응표본 t 분포를 사용한 수익률 차이의 95% 신뢰구간은 [+7.32, +84.58]%p였다.</p>
+<details open><summary>시드별 수익률과 최대낙폭</summary><div class="table-wrap"><table><caption>같은 시드에서 학습한 두 전략의 계좌</caption><thead><tr><th scope="col">시드</th><th scope="col">주수 수익률 (%)</th><th scope="col">원화 수익률 (%)</th><th scope="col">차이 (%p)</th><th scope="col">주수 최대낙폭 (%)</th><th scope="col">원화 최대낙폭 (%)</th></tr></thead><tbody><tr><th scope="row">84217</th><td>+35.34</td><td>+131.45</td><td>+96.10</td><td>−42.65</td><td>−33.62</td></tr><tr><th scope="row">156419</th><td>+58.30</td><td>+73.86</td><td>+15.55</td><td>−32.29</td><td>−35.84</td></tr><tr><th scope="row">237467</th><td>+59.35</td><td>+111.71</td><td>+52.36</td><td>−29.78</td><td>−32.28</td></tr><tr><th scope="row">318721</th><td>+72.14</td><td>+100.04</td><td>+27.89</td><td>−28.83</td><td>−36.14</td></tr><tr><th scope="row">409261</th><td>+66.91</td><td>+104.77</td><td>+37.85</td><td>−32.62</td><td>−35.70</td></tr></tbody></table></div></details></section><section><h2>원 논문 기간 · 다음 거래일 시가 체결</h2><p class="meta">2016.01.04 – 2020.08.13 · 1,134거래일</p>
+<div class="table-wrap"><table><caption>전략별 성과</caption><thead><tr><th scope="col">전략</th><th scope="col">평균 누적수익률 (%)</th><th scope="col">표본 표준편차 (%p)</th><th scope="col">평균 최대낙폭 (%)</th></tr></thead><tbody><tr><th scope="row">주수 주문</th><td>+60.49</td><td>19.84</td><td>−33.20</td></tr><tr><th scope="row">원화 주문</th><td>+107.25</td><td>21.79</td><td>−34.96</td></tr><tr><th scope="row">동일금액 매수 후 보유</th><td>+67.61</td><td>단일 계좌</td><td>−39.27</td></tr></tbody></table></div><p>같은 시드 5쌍 중 <strong>5쌍</strong>에서 원화 주문의 수익률이 높았다.
+평균 수익률 차이는 <strong>+46.76%p</strong>였다.</p>
+<p class="note">동일한 시드를 고정하고 거래일을 20일 단위로 묶어 재표집한 수익률 차이의 95% 신뢰구간은 [−21.10, +150.98]%p였다.</p>
+<details open><summary>시드별 수익률과 최대낙폭</summary><div class="table-wrap"><table><caption>같은 시드에서 학습한 두 전략의 계좌</caption><thead><tr><th scope="col">시드</th><th scope="col">주수 수익률 (%)</th><th scope="col">원화 수익률 (%)</th><th scope="col">차이 (%p)</th><th scope="col">주수 최대낙폭 (%)</th><th scope="col">원화 최대낙폭 (%)</th></tr></thead><tbody><tr><th scope="row">84217</th><td>+28.56</td><td>+134.55</td><td>+105.99</td><td>−43.01</td><td>−34.10</td></tr><tr><th scope="row">156419</th><td>+57.93</td><td>+75.22</td><td>+17.29</td><td>−30.76</td><td>−35.98</td></tr><tr><th scope="row">237467</th><td>+62.79</td><td>+117.25</td><td>+54.46</td><td>−30.27</td><td>−32.89</td></tr><tr><th scope="row">318721</th><td>+80.17</td><td>+101.99</td><td>+21.82</td><td>−29.12</td><td>−36.12</td></tr><tr><th scope="row">409261</th><td>+72.98</td><td>+107.23</td><td>+34.25</td><td>−32.82</td><td>−35.74</td></tr></tbody></table></div></details></section><section><h2>후속 기간 · 다음 거래일 시가 체결</h2><p class="meta">2020.09.01 – 2025.12.30 · 1,307거래일</p>
+<div class="table-wrap"><table><caption>전략별 성과</caption><thead><tr><th scope="col">전략</th><th scope="col">평균 누적수익률 (%)</th><th scope="col">표본 표준편차 (%p)</th><th scope="col">평균 최대낙폭 (%)</th></tr></thead><tbody><tr><th scope="row">주수 주문</th><td>+10.72</td><td>17.58</td><td>−29.51</td></tr><tr><th scope="row">원화 주문</th><td>+38.41</td><td>10.99</td><td>−23.62</td></tr><tr><th scope="row">동일금액 매수 후 보유</th><td>+90.04</td><td>단일 계좌</td><td>−36.77</td></tr></tbody></table></div><p>같은 시드 5쌍 중 <strong>5쌍</strong>에서 원화 주문의 수익률이 높았다.
+평균 수익률 차이는 <strong>+27.70%p</strong>였다.</p>
+<p class="note">동일한 시드를 고정하고 거래일을 20일 단위로 묶어 재표집한 수익률 차이의 95% 신뢰구간은 [−9.82, +73.09]%p였다.</p>
+<details open><summary>시드별 수익률과 최대낙폭</summary><div class="table-wrap"><table><caption>같은 시드에서 학습한 두 전략의 계좌</caption><thead><tr><th scope="col">시드</th><th scope="col">주수 수익률 (%)</th><th scope="col">원화 수익률 (%)</th><th scope="col">차이 (%p)</th><th scope="col">주수 최대낙폭 (%)</th><th scope="col">원화 최대낙폭 (%)</th></tr></thead><tbody><tr><th scope="row">84217</th><td>+2.24</td><td>+48.42</td><td>+46.18</td><td>−26.74</td><td>−23.66</td></tr><tr><th scope="row">156419</th><td>−15.91</td><td>+28.40</td><td>+44.31</td><td>−34.10</td><td>−24.95</td></tr><tr><th scope="row">237467</th><td>+25.02</td><td>+29.68</td><td>+4.66</td><td>−25.55</td><td>−22.10</td></tr><tr><th scope="row">318721</th><td>+16.97</td><td>+33.61</td><td>+16.64</td><td>−25.46</td><td>−25.81</td></tr><tr><th scope="row">409261</th><td>+25.25</td><td>+51.95</td><td>+26.69</td><td>−35.69</td><td>−21.56</td></tr></tbody></table></div></details></section>
+<footer><p>각 전략의 누적수익률(%)은 (최종 자산 ÷ 초기 자산 − 1) × 100으로 계산했다.
+표준편차는 시드별 누적수익률의 표본 표준편차다. 최대낙폭은 계좌별 고점 대비 최저 하락률을 구해 평균했다.
+동일금액 매수 후 보유 값은 같은 30종목을 보유한 단일 계좌에서 계산했다.</p>
+<p class="note">다음 시가 모의실험에서는 전일 종가까지의 정보로 주문을 정했다. 시가와 당일 총거래량으로 거래 가능일을 사후 판별했다.
+원 논문 기간의 셀트리온은 원자료의 거래량이 0으로 기록된 날을 별도 일봉과 대조했다. 이 기준은 개장 시점의 실제 체결 여부와 다를 수 있다.
+후속 기간에는 원화 주문보다 단순 보유의 수익률이 높았으며, 시가 체결 두 기간의 블록 신뢰구간은 모두 0을 포함했다.</p>
+</footer></main></body></html>

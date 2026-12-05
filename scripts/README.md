@@ -42,7 +42,7 @@ RL_PY="${XDG_CACHE_HOME:-$HOME/.cache}/kospi-paper-sb2/author37/bin/python"
 ```bash
 python3 scripts/prepare_data.py --period all
 python3 scripts/download_models.py
-"$RL_PY" scripts/replay_report.py --stage all --workers 4
+"$RL_PY" evaluate.py --stage all --workers 4
 .venv-check/bin/python evidence/verify_replay.py
 ```
 
@@ -51,7 +51,7 @@ python3 scripts/download_models.py
 ```bash
 python3 scripts/prepare_data.py --period early
 python3 scripts/download_models.py --group early
-"$RL_PY" scripts/replay_report.py --stage close --workers 4
+"$RL_PY" evaluate.py --stage close --workers 4
 .venv-check/bin/python evidence/verify_replay.py --stage close
 ```
 
@@ -68,15 +68,15 @@ python3 scripts/download_models.py --group baseline
 학습 환경을 설치하고 `python3 scripts/prepare_data.py --period all`로 두 기간의 시세를 받는다. 단일 실행은 원 논문 기간의 첫 63거래일 평가 구간에 쓸 주수 주문 모델 세 개(A2C·PPO·DDPG)를 학습한다.
 
 ```bash
-"$RL_PY" scripts/train_report.py --period early --arm share --seed 84217 --fold 1 --workers 1
+"$RL_PY" train.py --period early --arm share --seed 84217 --fold 1 --workers 1
 ```
 
 전체 비교는 두 기간에 주수·원화 주문을 각각 다섯 시드(84217, 156419, 237467, 318721, 409261)로 학습한다. 후보 모델 1,170개를 `training-output/`에 저장한 뒤 새 가중치로 평가한다.
 
 ```bash
-"$RL_PY" scripts/train_report.py --period all --workers 2
+"$RL_PY" train.py --period all --workers 2
 KOSPI_EARLY_BANK="$PWD/training-output/early" KOSPI_LATE_BANK="$PWD/training-output/late" \
-  "$RL_PY" scripts/replay_report.py --stage all --workers 4
+  "$RL_PY" evaluate.py --stage all --workers 4
 ```
 
 평가 결과는 `Project/post2020/paired_order_training/` 아래 `results/notebook_calendar.json`, `next_open/results/summary.json`, `cost_sensitivity/replayed_30bp.json`에 저장한다. 공개 가중치의 평가 결과도 보관하려면 새 가중치는 별도 클론에서 평가한다.

@@ -1,0 +1,4 @@
+# Python 3.10+ for account verification and plotting.
+# For model training and replay use Project/paper_reproduction/runtime/install_author_stack.sh.
+numpy
+matplotlib
