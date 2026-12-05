@@ -1,0 +1,38 @@
+# 탐색 실험 코드
+
+원화 주문을 최종 주제로 정하기까지 비교했던 방법과 그때 사용한 학습·검증·회계 코드를 정리했다. 최종 보고서의 표와 그림을 확인하려면 [보고서 재현 절차](../README.md)와 [일별 계좌 검산](../evidence/README.md)을 이용할 수 있다.
+
+| 확인하려던 질문 | 코드 | 필요한 입력 또는 이전 단계 |
+|---|---|---|
+| 종목마다 지표 1개를 더 주면 성과가 달라지는가? | [학습](../Project/paper_reproduction/recheck/run_author_driver.py) · [시가 갭·전일 수익률 순위·전일 거래량](../Project/paper_reproduction/recheck/feature_inputs.py) · [52주 최고 종가 근접도](../Project/paper_reproduction/recheck/high52_inputs.py) | 원 논문 기간의 전처리된 KOSPI 30종목 데이터. 지표 하나당 상태가 181개에서 211개로 늘어난다. |
+| 지표 단위나 보상 크기만 바꾸면 어떻게 되는가? | [후속 기간의 181개 입력 스케일 조정](../Project/post2020/scaled/train_scaled.py) · [초기 NumPy 학습에서 입력·보상 분리](../Project/diagnostics/training_scale_check.py) | 전자는 후속 기간의 동일 시드 기준 학습 결과, 후자는 초기 [NumPy 학습기](../Project/run_experiments.py)의 기준 계좌가 필요하다. 두 구현은 별도 실험이다. |
+| 모델 하나를 선발할 때와 세 모델의 종목별 주문 중앙값을 쓸 때 어떤 차이가 있는가? | [원 논문 기간의 조합별 재생](../Project/variance_study/consensus_orders.py) · [후속 기간의 개별 모델 대조](../Project/post2020/member_control.py) | 각 구간의 선발 정책과 거래일. 후속 기간의 초기 실험은 15개 독립 정책 스트림을 세 개씩 묶었다. |
+| 위험 신호 첫날 절반만 팔거나 종목당 매수 한도를 두면 어떤가? | [절반 매도](../Project/post2020/half_risk/episode_env.py) · [원화 주문과 20% 한도](../Project/post2020/half_risk/won_cap20/environment.py) · [한도 적용 전후 비교](../Project/post2020/half_risk/won_cap20/compare_cap.py) | 주문 규칙 검사는 인공 시장에서 바로 실행한다. 수익률 비교에는 각 대조군의 선발 정책과 계좌 경로가 필요하다. |
+| 2009년부터 매번 누적 학습할 때와 최근 5년만 학습할 때 차이가 있는가? | [최근 5년 재학습](../Project/post2020/half_risk/paper/training_window/train_window.py) · [두 계좌 평가](../Project/post2020/half_risk/paper/training_window/evaluate_window.py) | 누적 학습의 각 시드·구간 설정을 읽고 같은 거래일과 같은 학습량으로 5년 모델을 새로 학습한다. |
+| 검증 구간에서 주문 난수만 여러 번 바꾸면 다른 정책이 선발되는가? | [1회와 10회 평균 샤프 비교](../Project/post2020/half_risk/paper/validation_repeats/run.py) · [검증 자료 재표집](../Project/variance_study/validation_sensitivity.py) | 전자는 원화 주문으로 학습한 모델 3개와 [해당 평가 스크립트](../Project/post2020/half_risk/paper/paired_training/evaluate.py)가 생성한 시드별 JSON·NPZ를 읽는다. |
+| 저자 결과와 재학습 결과는 어느 시점에서 갈라지는가? | [저자 계좌·체결 기록](../Project/paper_reproduction/archive_checks/check_orders.py) · [주문과 손익](../Project/paper_reproduction/recheck/order_gap_diagnosis.py) · [구간 인계](../Project/diagnostics/window_handoff.py) · [검증 점수와 계좌](../Project/paper_reproduction/recheck/check_validation_accounts.py) | 저자의 고정 커밋과 자체 학습·선발 기록을 대조한다. 각 스크립트의 입력 계좌와 기간은 모듈 설명에 적었다. |
+
+## 실행 예시
+
+저장소 루트에서 Linux 또는 WSL2의 Bash를 사용한다. 학습 환경은 메인 README의 고정 버전 설치 절차를 따른다. 인공 시장에서 거래 정지, 시가 갭, 수수료, 20% 매수 한도와 구간 인계를 확인하는 검사는 시장 데이터나 학습 모델 없이 실행할 수 있다.
+
+```bash
+RL_PY="${XDG_CACHE_HOME:-$HOME/.cache}/kospi-paper-sb2/author37/bin/python"
+"$RL_PY" Project/post2020/half_risk/won_cap20/check_environment.py
+```
+
+아래 명령은 종목별 52주 최고 종가 근접도 하나를 추가한 후 5개 계좌를 처음부터 학습한다. 다른 지표를 시험하려면 `high52` 두 곳을 각각 `gap`, `rank`, `volume` 중 하나로 바꾸면 된다. 각 조건의 결과는 별도 폴더에 저장된다. 이 단계의 원본 저자 학습 함수는 난수 시드를 지정하지 않아, 재학습할 때마다 수익률이 달라질 수 있다.
+
+```bash
+python3 scripts/prepare_data.py --period early
+CHECK=Project/paper_reproduction/recheck
+"$RL_PY" "$CHECK/run_author_driver.py" --feature high52 --output "$CHECK/features_tf154/high52"
+```
+
+입력 자체를 원시 종가·시가·거래량으로 따로 검산하는 코드도 있다. 이때는 저자 원시 파일 `data/eaastudrl/kospi_30_2009_2020.csv`가 추가로 필요하다. 실험에서 확인한 SHA-256은 `089972b65d28911a22b3c28dd116b09be3bf0288cc456a16d0d7a4624995142b`다. 일부 비교·그림 스크립트는 여러 실험을 완료한 후 생성되는 시드별 계좌, 구간별 선발 기록, 비교표를 읽는다. 예를 들어 `compare_volume.py`는 입력 대조군을 먼저 집계한 `features_tf154/comparison.json`을 사용한다.
+
+## 모델과 확인 범위
+
+보고서의 재생용 모델은 원 논문 기간·후속 기간의 주수/원화 주문 후보와 독립 기준선 두 묶음을 대상으로 한다. 다른 입력 차원, 최근 5년만 학습한 정책, 초기 NumPy 정책, 초기 15개 스트림 등을 사용하는 탐색 스크립트는 자체 학습 결과를 각 경로에 생성해야 한다. [모델 다운로드와 구성](../README.md)
+
+배포 전 별도 폴더에 소스와 원 논문의 전처리된 패널만 넣고 TensorFlow 1.15.4 CPU 환경에서 주문 한도 검사를 실행했다. 네 지표 모두 2,876거래일 × 211개 입력을 생성했고, 30개 추가 열의 SHA-256은 각각 당시 학습 기록과 일치했다. 탐색 실험 전체를 새로 학습해 과거 수익률과 일대일로 비교한 것은 아니다. 원 논문의 모델과 환경을 읽는 코드는 고정 버전의 저자 저장소를 참조한다. [Kong·So 공개 연구 자료](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879)

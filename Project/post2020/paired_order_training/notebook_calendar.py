@@ -99,7 +99,7 @@ def main():
     pairs = [dict(seed=s,share=runs['share',s],won=runs['won',s],
                   delta_pp=runs['won',s]['return_pct']-runs['share',s]['return_pct']) for s in seeds]
     result = dict(start=20160105,end=20200814,rows=1134,folds=18,days_per_fold=63,summary=summary,
-                  pairs=pairs,improved_pairs=sum(p['delta_pp']>0 for p in pairs),
+                  pairs=pairs,improved_pairs=int(sum(p['delta_pp']>0 for p in pairs)),
                   mean_delta_pp=float(np.mean([p['delta_pp'] for p in pairs])),
                   winners=[dict(arm=a,seed=s,models=w) for a,s,_,w in trials])
     path = OUT / ('notebook_calendar.json' if not args.seed else 'notebook_calendar_%d.json' % args.seed)

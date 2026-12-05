@@ -6,6 +6,8 @@
 
 [보고서 읽기 (PDF)](reports/kospi-rl-order-sizing.pdf) · [편집 가능한 PowerPoint](reports/kospi-rl-order-sizing.pptx) · [학습 모델 다운로드](https://github.com/icloud21/kospi-rl-order-sizing/releases/tag/report-v1-models)
 
+시가 갭·거래량·52주 고점 지표, 주문 중앙값, 매수 한도, 최근 5년 학습 등 주제 선정 과정에서 수행한 실험도 공개했다. [탐색 실험 코드와 실행 예시](experiments/README.md)
+
 ## 무엇을 재현하는가
 
 원 논문은 A2C, PPO, DDPG를 각각 학습하고 직전 63거래일의 검증 샤프 비율이 가장 높았던 하나의 정책으로 다음 구간을 거래했다. 한국 시장에서 주문을 정수화하고 주문 상한과 매수 문턱을 조정했을 때 앙상블 평균 누적수익률이 표 2의 **+33.852%**에서 표 4의 **+84.725%**로 바뀌었다. 이번 프로젝트는 **표 4의 3모델 앙상블**을 기준으로, 같은 주문 강도에 비슷한 금액이 배정되도록 수량 환산식을 바꿨다. [논문 §4.4, §6 및 표 2·4](https://doi.org/10.3390/app13010633) · [저자 공개 코드와 자료의 고정 버전](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879)
@@ -46,6 +48,7 @@ RL_PY="${XDG_CACHE_HOME:-$HOME/.cache}/kospi-paper-sb2/author37/bin/python"
 python3 scripts/download_models.py
 python3 scripts/prepare_data.py --period all
 "$RL_PY" scripts/replay_report.py --stage all --workers 4
+.venv-check/bin/python evidence/verify_replay.py
 ```
 
 기본 모델 파일은 자동으로 압축을 풀고 SHA-256을 확인한다. 원 시장의 종가 비교만 실행하려면 `python3 scripts/download_models.py --group early`, `python3 scripts/prepare_data.py --period early`, `"$RL_PY" scripts/replay_report.py --stage close --workers 4` 순서로 실행한다.
@@ -85,6 +88,6 @@ KOSPI_EARLY_BANK="$PWD/training-output/early" KOSPI_LATE_BANK="$PWD/training-out
 
 ## 참고 문헌과 해석 범위
 
-Kong, M. & So, J. (2023). *[원 논문 · Applied Sciences 13(1), 633](https://doi.org/10.3390/app13010633)*. 저자의 공개 함수와 전처리 자료는 고정된 원본과 대조한다. 이 저장소에는 이번 프로젝트에서 복원한 거래 환경, 원화 주문 규칙, 후속 기간과 거래 비용에 대한 실험을 담았다.
+Kong, M. & So, J. (2023). *Empirical Analysis of Automated Stock Trading Using Deep Reinforcement Learning*. Applied Sciences, 13(1), 633. 저자의 공개 함수와 전처리 자료는 고정된 원본과 대조한다. 이 저장소에는 이번 프로젝트에서 복원한 거래 환경, 원화 주문 규칙, 후속 기간과 거래 비용에 대한 실험을 담았다. [논문 전문](https://doi.org/10.3390/app13010633) · [실험별 코드와 자료 출처](Project/SOURCES.md)
 
 다섯 시드는 같은 시장 경로를 공유한다. 기간별 5쌍 비교는 초기화에 따른 변동을, 거래일 블록 재표집은 관측 기간 안의 시점 변동을 확인한다. 고정된 30종목 패널과 수정주가를 사용했고 배당 현금, 호가 스프레드와 시장 충격은 따로 모의하지 않았다. 후속 기간에는 원화 주문이 주수 주문을 앞섰지만 동일금액 매수 후 보유에 뒤졌다.
