@@ -1,0 +1,610 @@
+{
+  "original_file": "data/eaastudrl/kospi30_done_data.csv",
+  "original_sha256": "cc800a9551f83ca2a58f027669e711241392c00237deff09b84246dd874a4e43",
+  "panel_sha256": "88c846ce8b999e62ea769558db068ccbe02560c317a50ee8e7e9c59f59c5346e",
+  "paper_preprocessing": "https://github.com/kongminseok/EAASTUDRL/blob/7f34003a422470140d7ba94b474bde7ecaae6879/preprocessing/preprocessors_kospi.py",
+  "technical_indicator_reference": "https://pypi.org/project/stockstats/0.4.1/",
+  "price_definition": "Naver corporate-action-adjusted OHLC on a constant unit per ticker. Multiply OHLC by last author close / same-day Naver adjusted close; divide Naver volume by same factor and round. All historical author bytes preserved. No cash dividend, spin-off shares or other entitlements separately booked. Not whole physical shares at historical exchange prices.",
+  "signal_definition": "MACD(12,26), RSI_30, CCI_30, dx_30 stored as adx. Uses t closing OHLC; eligible for trading from next open.",
+  "turbulence_definition": "Mahalanobis distance squared of current 30 closing prices using expanding sample covariance and mean of strictly earlier prices.",
+  "original_final_turbulence_recomputed": 139.49942269167116,
+  "original_final_date": 20200818,
+  "extension_first_date": 20200819,
+  "extension_last_date": 20251230,
+  "extension_trading_days": 1316,
+  "oos_first_date": 20200901,
+  "oos_trading_days": 1307,
+  "raw_requested_start": "20190701",
+  "raw_requested_end": "20251231",
+  "halt_treatment": "Raw zero opens and volume retained. At an untradeable open, no fill. Positive close is the vendor mark for valuation.",
+  "tickers": [
+    {
+      "ticker": "000270",
+      "name": "기아",
+      "raw_sha256": "4bc3217059e3b89bca8decfaefec2f59030b70264434b5f48433d7d7acf37bde",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=000270&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 4.831690603168681e-13,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "raw_sha256": "9d39cc997306d54f15aeb6915552b5a4314f443bf3bb5fd58aadc63c95bab110",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=000660&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 2.9061197892588098e-12,
+        "adx": 1.3322676295501878e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "000810",
+      "name": "삼성화재",
+      "raw_sha256": "592575deb1223afd3fb61da2be69db16e00332a6134b5e19539716400aa5b7da",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=000810&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 6.110667527536862e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "003490",
+      "name": "대한항공",
+      "raw_sha256": "e0d1b8970d9802650e9ce251a3f3a2977fbeb58a4b34f5350357927ebb0d70e7",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=003490&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 3.460343123151688e-12,
+        "adx": 2.1316282072803006e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 2,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "003550",
+      "name": "LG",
+      "raw_sha256": "366a651cc9c9ae49a6c9c3913f7e2560ec0c4dd7c191d3e67fb6a7e1c8f018c3",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=003550&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 1.9838353182421997e-11,
+        "adx": 2.842170943040401e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 4,
+      "extension_nontradable_dates": [
+        20210429,
+        20210430,
+        20210503,
+        20210504,
+        20210506,
+        20210507,
+        20210510,
+        20210511,
+        20210512,
+        20210513,
+        20210514,
+        20210517,
+        20210518,
+        20210520,
+        20210521,
+        20210524,
+        20210525,
+        20210526
+      ]
+    },
+    {
+      "ticker": "005380",
+      "name": "현대차",
+      "raw_sha256": "844a653730c01d81f88b0e77d80d021e20bd58e32a1c4c94282b761f63a39a7a",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=005380&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 1.056932319443149e-11,
+        "adx": 2.1316282072803006e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "005490",
+      "name": "POSCO홀딩스",
+      "raw_sha256": "4c41f769abb4fca066a94a807e5b7d41ebb58eff5ebdf2c2e9d890534f1ca539",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=005490&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 4.860112312599085e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "005930",
+      "name": "삼성전자",
+      "raw_sha256": "1309e35432bd0a06c666ea324ef41b552ea63627b2dc240e6d33625d62e98962",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=005930&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 2.8279600883251987e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "005935",
+      "name": "삼성전자우",
+      "raw_sha256": "c95873ee6c79c1b38bbf76980ab8121f8bd43fd5c49d2fef09c9fc8416eaf5fd",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=005935&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 3.296918293926865e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "006400",
+      "name": "삼성SDI",
+      "raw_sha256": "f267bcf65db0010c945db97b48ca53e34d79c2f9c9684f7a24a6dfa81a097aac",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=006400&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0214167262296512,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.000358285389656654,
+      "overlap_p99_abs_close_difference_pct": 0.0003451708385338037,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 5.7909232964448165e-12,
+        "adx": 2.1316282072803006e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 1,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "009150",
+      "name": "삼성전기",
+      "raw_sha256": "d2c4834ac00a5b98a7c01272d784168e1ba01ed7a7a20e007d6393b7e0ed15e8",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=009150&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 1.7184476064358023e-11,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "010130",
+      "name": "고려아연",
+      "raw_sha256": "3f7aa36476f7860e7801d81f2895d3e6b23be0ad9407fb9c2bcfab14411f7226",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=010130&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 1.9042545318370685e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "010950",
+      "name": "S-Oil",
+      "raw_sha256": "3c8859af0ad6a54e12948bf5fa6db6c7cbc79b8a2df193459bdaf48d7de2f9a2",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=010950&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 5.5067062021407764e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "011200",
+      "name": "HMM",
+      "raw_sha256": "07c6684d6a330d00d04320071786629ebf0ee1cad848e91d999bcdf5bceb5471",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=011200&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 5.610445441561751e-11,
+        "adx": 2.1316282072803006e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "012330",
+      "name": "현대모비스",
+      "raw_sha256": "24ffb1f63d9165e5ac8d5c6c785ad10c6fc424dc3c8723c2f8a96980ae3392aa",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=012330&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 1.057287590811029e-11,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "015760",
+      "name": "한국전력",
+      "raw_sha256": "e94da23a7a2eb9795f5d255ecaf0b59dd8c1d0421663116a088e707b946c96d5",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=015760&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 4.370726003344316e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "017670",
+      "name": "SK텔레콤",
+      "raw_sha256": "0d53ad5275d7c1c641380cdcd2746a5921c92b58a6b973b978c5863f24602ed3",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=017670&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 1.8332002582610585e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 12,
+      "extension_nontradable_dates": [
+        20211026,
+        20211027,
+        20211028,
+        20211029,
+        20211101,
+        20211102,
+        20211103,
+        20211104,
+        20211105,
+        20211108,
+        20211109,
+        20211110,
+        20211111,
+        20211112,
+        20211115,
+        20211116,
+        20211117,
+        20211118,
+        20211119,
+        20211122,
+        20211123,
+        20211124,
+        20211125,
+        20211126
+      ]
+    },
+    {
+      "ticker": "033780",
+      "name": "KT&G",
+      "raw_sha256": "85e34b292d1e34f0b4c62bd30d79fb25864373d4a3a4bb7db007f3ace4fc0f05",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=033780&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 1.3567813539339113e-11,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "035420",
+      "name": "NAVER",
+      "raw_sha256": "69ebf8562a38193aa6b7465e37f08180db48321a7c7c79b311008aeef8302fa8",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=035420&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 2.3305801732931286e-12,
+        "adx": 2.842170943040401e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "035720",
+      "name": "카카오",
+      "raw_sha256": "000251cd763ab32765f62467fbeb5751b092b3bb5d887263b74d9b3597b0fafd",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=035720&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 3.126388037344441e-12,
+        "adx": 2.1316282072803006e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 4,
+      "extension_nontradable_dates": [
+        20210412,
+        20210413,
+        20210414
+      ]
+    },
+    {
+      "ticker": "036570",
+      "name": "엔씨소프트",
+      "raw_sha256": "4b8919417194117733c4bae738e12f9314942a1f19450409f2a2479659846f72",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=036570&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 1.3358203432289883e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "051900",
+      "name": "LG생활건강",
+      "raw_sha256": "e1fde6ad1f84fa17db7beb96c10966cc3d341e32bcd625f558d3c984df19980b",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=051900&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 4.519051799434237e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "051910",
+      "name": "LG화학",
+      "raw_sha256": "ca5eba08e5ccf79f6d45a223a948cee9b73575ad3973e5e02fc5d344ad62687f",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=051910&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 1.1937117960769683e-12,
+        "adx": 2.1316282072803006e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "055550",
+      "name": "신한지주",
+      "raw_sha256": "1c7499e596ee00d07d8ec332bc41fefebcac2f12906b16a1d5e3db98c99aa79e",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=055550&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 4.590106073010247e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "066570",
+      "name": "LG전자",
+      "raw_sha256": "81bf1bb24ad119d2e06022f8bc21256fa5887af9e589517cd0608a3012e52e30",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=066570&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 7.077005648170598e-12,
+        "adx": 1.7763568394002505e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "068270",
+      "name": "셀트리온",
+      "raw_sha256": "3a8afdfa9d421a2e5c42df64951af61ab64fe9795212a0b86242b8b3254429d0",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=068270&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.1839079066459788,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0015799375854164133,
+      "overlap_p99_abs_close_difference_pct": 0.0014454685732516734,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 3.851141627819743e-12,
+        "adx": 2.1316282072803006e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "086790",
+      "name": "하나금융지주",
+      "raw_sha256": "43cf801d531345b81f117a4e43092273c19b7edd0c04e3f41edbbcaa7886e551",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=086790&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 1.7337242752546445e-12,
+        "adx": 1.0658141036401503e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "090430",
+      "name": "아모레퍼시픽",
+      "raw_sha256": "a741d5566dc42d4b9f6e60331f236cca8ea90905b145bd98003292f2469628f4",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=090430&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 5.9969806898152456e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "096770",
+      "name": "SK이노베이션",
+      "raw_sha256": "c04fd42f7fc4230a7ee8b575d16306ac68e01253364078f3852ab68f3fc2a843",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=096770&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0163116435753907,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0010169353849898144,
+      "overlap_p99_abs_close_difference_pct": 0.0008286032609300384,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 1.2505552149377763e-11,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 2,
+      "extension_nontradable_dates": []
+    },
+    {
+      "ticker": "105560",
+      "name": "KB금융",
+      "raw_sha256": "fcb60d9addf347e1781da5e1869c70e81903d37400451e10a4e80913d731864a",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=105560&requestType=1&startTime=20190701&endTime=20251231&timeframe=day",
+      "price_naver_to_author": 1.0,
+      "overlap_dates": 282,
+      "overlap_max_abs_close_difference_pct": 0.0,
+      "overlap_p99_abs_close_difference_pct": 0.0,
+      "indicator_max_abs_error_last_63_author_dates": {
+        "macd": 0.0,
+        "rsi": 0.0,
+        "cci": 6.59383658785373e-12,
+        "adx": 1.4210854715202004e-14
+      },
+      "one_won_adjusted_ohlc_rounding_days": 0,
+      "extension_nontradable_dates": []
+    }
+  ]
+}

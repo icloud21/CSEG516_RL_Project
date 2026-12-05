@@ -1,0 +1,168 @@
+{
+  "comparison": "Exploratory five-seed comparisons on two previously examined market paths.",
+  "interval": "Nominal paired Student t 95% CI, four degrees of freedom, across seeds within period.",
+  "early": {
+    "start": 20160104,
+    "end": 20200813,
+    "mean_returns_pct": {
+      "share_everywhere": 61.38445768532004,
+      "won_validation_trading": 69.33505125508019,
+      "won_everywhere": 107.49618009026008
+    },
+    "effects": {
+      "execution_and_selection_pp": {
+        "mean_pp": 7.950593569760153,
+        "ci95_pp": [
+          -16.89256203423217,
+          32.793749173752474
+        ],
+        "improved_pairs": 4
+      },
+      "training_only_pp": {
+        "mean_pp": 38.1611288351799,
+        "ci95_pp": [
+          8.81000874053386,
+          67.51224892982594
+        ],
+        "improved_pairs": 5
+      },
+      "entire_protocol_pp": {
+        "mean_pp": 46.11172240494005,
+        "ci95_pp": [
+          5.541722274098042,
+          86.68172253578206
+        ],
+        "improved_pairs": 5
+      }
+    },
+    "pairs": [
+      {
+        "seed": 84217,
+        "share_everywhere": 37.84722229140014,
+        "won_validation_trading": 69.72640054749971,
+        "won_everywhere": 136.30270899909993,
+        "execution_and_selection_pp": 31.879178256099564,
+        "training_only_pp": 66.57630845160023,
+        "entire_protocol_pp": 98.45548670769979
+      },
+      {
+        "seed": 156419,
+        "share_everywhere": 61.6214768665001,
+        "won_validation_trading": 72.78051385010012,
+        "won_everywhere": 75.8746431766004,
+        "execution_and_selection_pp": 11.159036983600018,
+        "training_only_pp": 3.09412932650028,
+        "entire_protocol_pp": 14.253166310100298
+      },
+      {
+        "seed": 237467,
+        "share_everywhere": 61.377965319299996,
+        "won_validation_trading": 76.03236626690064,
+        "won_everywhere": 115.56206138750005,
+        "execution_and_selection_pp": 14.654400947600642,
+        "training_only_pp": 39.52969512059941,
+        "entire_protocol_pp": 54.184096068200056
+      },
+      {
+        "seed": 318721,
+        "share_everywhere": 76.3248054398,
+        "won_validation_trading": 53.19766088610023,
+        "won_everywhere": 103.54440520670045,
+        "execution_and_selection_pp": -23.12714455369977,
+        "training_only_pp": 50.346744320600216,
+        "entire_protocol_pp": 27.219599766900444
+      },
+      {
+        "seed": 409261,
+        "share_everywhere": 69.75081850959992,
+        "won_validation_trading": 74.93831472480024,
+        "won_everywhere": 106.19708168139961,
+        "execution_and_selection_pp": 5.187496215200312,
+        "training_only_pp": 31.258766956599374,
+        "entire_protocol_pp": 36.446263171799686
+      }
+    ]
+  },
+  "late": {
+    "start": 20200901,
+    "end": 20251230,
+    "mean_returns_pct": {
+      "share_everywhere": 14.325634781856285,
+      "won_validation_trading": 46.184637067166136,
+      "won_everywhere": 47.30776886586831
+    },
+    "effects": {
+      "execution_and_selection_pp": {
+        "mean_pp": 31.859002285309852,
+        "ci95_pp": [
+          19.227266809247077,
+          44.49073776137263
+        ],
+        "improved_pairs": 5
+      },
+      "training_only_pp": {
+        "mean_pp": 1.123131798702174,
+        "ci95_pp": [
+          -36.25830414699658,
+          38.50456774440093
+        ],
+        "improved_pairs": 2
+      },
+      "entire_protocol_pp": {
+        "mean_pp": 32.982134084012024,
+        "ci95_pp": [
+          4.784673642845146,
+          61.1795945251789
+        ],
+        "improved_pairs": 5
+      }
+    },
+    "pairs": [
+      {
+        "seed": 84217,
+        "share_everywhere": 2.9934167101807407,
+        "won_validation_trading": 36.484140382619955,
+        "won_everywhere": 63.07463876514785,
+        "execution_and_selection_pp": 33.490723672439216,
+        "training_only_pp": 26.590498382527898,
+        "entire_protocol_pp": 60.081222054967114
+      },
+      {
+        "seed": 156419,
+        "share_everywhere": -14.781128084014927,
+        "won_validation_trading": 0.723543514482361,
+        "won_everywhere": 35.31292475293182,
+        "execution_and_selection_pp": 15.50467159849729,
+        "training_only_pp": 34.58938123844946,
+        "entire_protocol_pp": 50.094052836946744
+      },
+      {
+        "seed": 237467,
+        "share_everywhere": 33.96915928222026,
+        "won_validation_trading": 76.67239739541336,
+        "won_everywhere": 36.56232930632572,
+        "execution_and_selection_pp": 42.703238113193095,
+        "training_only_pp": -40.11006808908763,
+        "entire_protocol_pp": 2.5931700241054614
+      },
+      {
+        "seed": 318721,
+        "share_everywhere": 12.04272748179429,
+        "won_validation_trading": 48.901437719798444,
+        "won_everywhere": 41.00155903928475,
+        "execution_and_selection_pp": 36.85871023800415,
+        "training_only_pp": -7.8998786805136945,
+        "entire_protocol_pp": 28.95883155749046
+      },
+      {
+        "seed": 409261,
+        "share_everywhere": 37.40399851910106,
+        "won_validation_trading": 68.14166632351657,
+        "won_everywhere": 60.58739246565141,
+        "execution_and_selection_pp": 30.737667804415516,
+        "training_only_pp": -7.554273857865162,
+        "entire_protocol_pp": 23.183393946550353
+      }
+    ]
+  }
+}

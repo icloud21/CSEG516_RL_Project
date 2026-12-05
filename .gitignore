@@ -1,0 +1,17 @@
+.venv*/
+__pycache__/
+*.py[cod]
+*.log
+/training-output/
+/data/eaastudrl/
+/data/post2020/raw/
+/data/post2020/panel.csv
+*.preparing
+**/runs/
+**/author_results*/
+**/train.lock
+Project/**/results/
+!Project/post2020/paired_order_training/results/
+Project/post2020/paired_order_training/results/*
+!Project/post2020/paired_order_training/results/order_pipeline_comparison.json
+Project/post2020/paired_order_training/next_open/celltrion*.txt
