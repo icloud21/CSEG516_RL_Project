@@ -8,6 +8,16 @@
 
 시가 갭·거래량·52주 고점 지표, 주문 중앙값, 매수 한도, 최근 5년 학습 등 주제 선정 과정에서 수행한 실험도 공개했다. 탐색 실험용 가중치 2,765개는 별도 릴리스에서 필요한 조건만 골라 받을 수 있다. [탐색 실험 코드와 실행 예시](experiments/README.md) · [탐색 실험 모델 다운로드](https://github.com/icloud21/kospi-rl-order-sizing/releases/tag/exploration-v1-models)
 
+## 보고서와 공개 파일
+
+| 용도 | 파일 또는 위치 |
+|---|---|
+| 사이버캠퍼스 제출 | [최종 보고서 PowerPoint](reports/kospi-rl-order-sizing.pptx). 1인 팀의 제출본은 이 파일 1부다. |
+| GitHub에서 보고서 열람 | [같은 내용의 PDF](reports/kospi-rl-order-sizing.pdf) |
+| 환경·학습·검증 구현 | [실험 코드](Project/)와 [실행 스크립트](scripts/) |
+| 보고서 수치 재계산 | [일별 계좌와 검산 코드](evidence/) |
+| 데이터 준비·모델 다운로드 | [후속 기간 데이터 설명](data/post2020/metadata.json), [보고서용 모델 목록](models/manifest.json), [탐색 실험용 모델 목록](experiments/model-manifest.json). 모델 ZIP은 GitHub Releases에서 받는다. |
+
 ## 무엇을 재현하는가
 
 원 논문은 A2C, PPO, DDPG를 각각 학습하고 직전 63거래일의 검증 샤프 비율이 가장 높았던 하나의 정책으로 다음 구간을 거래했다. 한국 시장에서 주문을 정수화하고 주문 상한과 매수 문턱을 조정했을 때 앙상블 평균 누적수익률이 표 2의 **+33.852%**에서 표 4의 **+84.725%**로 바뀌었다. 이번 프로젝트는 **표 4의 3모델 앙상블**을 기준으로, 같은 주문 강도에 비슷한 금액이 배정되도록 수량 환산식을 바꿨다. [논문 §4.4, §6 및 표 2·4](https://doi.org/10.3390/app13010633) · [저자 공개 코드와 자료의 고정 버전](https://github.com/kongminseok/EAASTUDRL/tree/7f34003a422470140d7ba94b474bde7ecaae6879)

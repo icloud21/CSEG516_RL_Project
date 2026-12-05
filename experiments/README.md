@@ -12,6 +12,12 @@
 | 검증 구간에서 주문 난수만 여러 번 바꾸면 다른 정책이 선발되는가? | [1회와 10회 평균 샤프 비교](../Project/post2020/half_risk/paper/validation_repeats/run.py) · [검증 자료 재표집](../Project/variance_study/validation_sensitivity.py) | 전자는 원화 주문으로 학습한 모델 3개와 [해당 평가 스크립트](../Project/post2020/half_risk/paper/paired_training/evaluate.py)가 생성한 시드별 JSON·NPZ를 읽는다. |
 | 저자 결과와 재학습 결과는 어느 시점에서 갈라지는가? | [저자 계좌·체결 기록](../Project/paper_reproduction/archive_checks/check_orders.py) · [주문과 손익](../Project/paper_reproduction/recheck/order_gap_diagnosis.py) · [구간 인계](../Project/diagnostics/window_handoff.py) · [검증 점수와 계좌](../Project/paper_reproduction/recheck/check_validation_accounts.py) | 저자의 고정 커밋과 자체 학습·선발 기록을 대조한다. 각 스크립트의 입력 계좌와 기간은 모듈 설명에 적었다. |
 
+## 예비 지표의 선정 근거
+
+보고서 8쪽의 예비 실험에서는 두 후보를 각각 하나씩 추가했다. 전일 수익률 순위는 KOSPI 200에서 일별 수익률 상·하위 종목의 단기 반전을 분석한 연구를 근거로 골랐다. 시가 갭은 한국 시장에서 전일 종가와 당일 시가 사이의 수익률과 이후 단기 수익률의 관계를 분석한 연구를 근거로 골랐다. [Ülkü·Onishchenko, Institutional Overcrowding Everyday](https://doi.org/10.1080/15427560.2021.1892678) · [Seok 등, Do Overnight Returns Truly Measure Firm-Specific Investor Sentiment in the KOSPI Market?](https://doi.org/10.3390/su11133718)
+
+저자 노트북 기간의 종가 체결 실험에서 직전 기준 5회 평균은 +74.25%, 순위 추가 5회는 +68.14%, 시가 갭 추가 5회는 +62.30%였다. 기준을 독립 재학습 10회 평균인 +66.31%로 바꾸면 순위 추가의 차이는 −6.11%p에서 +1.83%p로 바뀐다. 이 비교는 정책 초기화 난수를 짝짓지 않은 예비 실험이다. 최종 주문 단위 실험은 기존 입력 181개를 유지하고 두 주문 방식에 같은 시드를 사용했다. [예비 실험 집계표](feature-comparison.csv)
+
 ## 실행 예시
 
 저장소 루트에서 Linux 또는 WSL2의 Bash를 사용한다. 학습 환경은 메인 README의 고정 버전 설치 절차를 따른다. 인공 시장에서 거래 정지, 시가 갭, 수수료, 20% 매수 한도와 구간 인계를 확인하는 검사는 시장 데이터나 학습 모델 없이 실행할 수 있다.
