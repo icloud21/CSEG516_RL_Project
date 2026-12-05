@@ -1,4 +1,4 @@
-# CSEG516 Term Project · Order Sizing for KOSPI Trading
+# CSEG516 Term Project<br>Order Sizing for KOSPI Trading
 
 Sogang University · Introduction to Reinforcement Learning · Fall 2026
 
@@ -10,9 +10,9 @@ When two stocks receive buy signals of equal strength, should an agent buy the s
 
 | Experiment | Design or result |
 |---|---|
-| Replication | The five published accounts averaged +84.725%. Ten independent training runs averaged +66.31%. [Final report, pp. 4–7](CSEG516_Report.pdf) |
+| Replication | The five published accounts averaged +84.725%. Ten independent training runs averaged +66.31%. [Report, pp. 4 and 7](CSEG516_Report.pdf) |
 | Order sizing | Each rule was trained separately with the same five seeds, 181 inputs, training budget, and risk-triggered liquidation rule. |
-| Model selection | Of A2C, PPO2, and DDPG, the model with the highest Sharpe ratio on the preceding 63 trading days traded the next 63. |
+| Model selection | Of A2C, PPO2, and DDPG, the model with the highest Sharpe ratio on the preceding 63 trading days traded the next window. [Selections by window and seed (CSV)](evidence/data/next_open_policy_selections.csv) |
 
 ![Separate training for the two order-sizing rules, model selection, and evaluation at the close or next open](diagram.png)
 

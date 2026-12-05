@@ -146,6 +146,25 @@ def check_celltrion_sensitivity():
     print("Celltrion raw-volume rule: improved pairs          %d/%d" % (wins, len(accounts)))
 
 
+def check_policy_selections(records, period, days, expected):
+    group = [r for r in records if r["period"] == period]
+    # The first date in the original-period ledger records the initial cash balance.
+    trade_dates = days[1:] if period == "early" else days
+    blocks = [trade_dates[i:i + 63] for i in range(0, len(trade_dates), 63)]
+    windows = [(int(block[0]), int(block[-1])) for block in blocks]
+    expected_keys = [(seed, i + 1, start, end) for seed in SEEDS for i, (start, end) in enumerate(windows)]
+    recorded_keys = [tuple(int(r[k]) for k in ("seed", "fold", "trade_start", "trade_end")) for r in group]
+    check(recorded_keys == expected_keys, f"Next-open selection windows differ from account dates: {period}")
+    check(all(int(r["validation_start"]) <= int(r["validation_end"]) < int(r["trade_start"]) for r in group),
+          f"Validation overlaps trading: {period}")
+    for arm in ("share", "won"):
+        choices = [r[arm + "_winner"] for r in group]
+        counts = [choices.count(name) for name in ("A2C", "PPO2", "DDPG")]
+        expectation(f"Next open / {period} {arm} selections (A2C/PPO2/DDPG)", counts, expected[arm], digits=0)
+    mismatches = sum(r["share_winner"] != r["won_winner"] for r in group)
+    expectation(f"Next open / {period} different algorithms", mismatches, expected["different"], digits=0)
+
+
 def market_time_interval(log_returns, block=20, draws=20000):
     """Collect a full date-path of synchronous circular blocks for all ten arms."""
     n, k = log_returns.shape
@@ -186,15 +205,20 @@ def run_tests(online):
     reference = {
         "early": dict(mean=[60.49,107.25], gain=46.76, sd=[19.84,21.79], ci=[1.93,91.60], mdd=[-33.20,-34.96],
                       hold=67.61, sharpe=[0.66,1.06], yearly=(5,5), time=[-21.10,150.98],
-                      high=[73.62,31.50], fee=dict(mean=[51.69,91.45], gain=39.76)),
+                      high=[73.62,31.50], fee=dict(mean=[51.69,91.45], gain=39.76),
+                      selections=dict(share=[29,30,31], won=[32,31,27], different=57)),
         "late": dict(mean=[10.72,38.41], gain=27.70, sd=[17.58,10.99], ci=[5.56,49.83], mdd=[-29.51,-23.62],
                      hold=90.04, sharpe=[0.20,0.52], yearly=(5,6), time=[-9.82,73.09],
-                     high=[68.47,30.42], fee=dict(mean=[7.96,34.51], gain=26.55))
+                     high=[68.47,30.42], fee=dict(mean=[7.96,34.51], gain=26.55),
+                     selections=dict(share=[36,28,41], won=[31,31,43], different=58))
     }
     notionals = rows(DATA / "purchase_krw_by_price_group.csv")
     check(len(notionals) == 20, "Expected two periods x two arms x five purchase totals")
+    selections = rows(DATA / "next_open_policy_selections.csv")
+    check(len(selections) == len(SEEDS) * (18 + 21), "Expected 195 matched next-open policy selections")
     for period, ref in reference.items():
         days, nav = trajectories("open_" + period + "_10bp", period, PAIR_COLS + ["hold"])
+        check_policy_selections(selections, period, days, ref["selections"])
         label = "Next open / " + period
         seed_statistics(nav, label, ref)
         expectation(label + " hold (%)", account_metrics(nav[:, -1:])[0], ref["hold"])

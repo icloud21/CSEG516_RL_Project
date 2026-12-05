@@ -31,6 +31,21 @@ Each row compares share-based and KRW-based orders for one matching seed. There 
 
 To regenerate the table from the repository root, run `python evidence/export_seed_results.py`.
 
+## Policies selected for next-open trading
+
+Each row pairs the two order rules for the same seed and trading window. Five seeds and 18 original-period windows yield 90 pairs. The follow-up period has 21 windows and 105 pairs. For each rule, the model with the highest Sharpe ratio over the preceding 63 validation sessions traded that window. The last trading window in each period ends on the last available evaluation date. [Paired policy selections (CSV)](data/next_open_policy_selections.csv)
+
+| Period | Order rule | A2C | PPO2 | DDPG |
+|---|---|---:|---:|---:|
+| Original | Share-based | 29 | 30 | 31 |
+| Original | KRW-based | 32 | 31 | 27 |
+| Follow-up | Share-based | 36 | 28 | 41 |
+| Follow-up | KRW-based | 31 | 31 | 43 |
+
+The selected algorithm differed in 57 of the 90 original-period pairs and 58 of the 105 follow-up pairs. The two order rules trained separate policies, including when the same algorithm was selected. Selection frequency describes how often each candidate won validation. It does not measure its individual contribution to trading returns.
+
+To regenerate the CSV, [set up the saved models and replay runtime](../scripts/README.md#replay-trades-with-saved-models) and run `"$RL_PY" evaluate.py --stage open --workers 4`. Then run `python evidence/export_policy_selections.py` with the Python environment used for verification. The exporter reads `folds[].winner` from `next_open/results/{early_sensitivity,late_strict}/{share,won}/seed_<seed>.json`, checks each winner against all three validation scores, and labels the replay's `PPO` implementation as `PPO2`. It checks each paired ledger's SHA-256 hash and compares every daily account value with the published 0.10% cost accounts to within KRW 0.01. [Replay and policy selection code](../Project/post2020/paired_order_training/next_open/replay.py) · [CSV exporter](export_policy_selections.py)
+
 <a name="자료의-출처"></a>
 
 ## Data sources
