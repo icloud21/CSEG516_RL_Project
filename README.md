@@ -86,7 +86,7 @@ To repeat the next-open crossover with the prepared prices and downloaded weight
 | Repository files | Purpose |
 |---|---|
 | [Training](train.py) · [Evaluation](evaluate.py) · [Implementation](Project/) | Learn the policies and replay their orders |
-| [Price data](data/) · [Model manifests](models/) | Preprocessing metadata, model inventory and SHA-256 checksums |
+| [Follow-up daily prices](data/post2020/) · [Model manifests](models/) | Naver source links for 30 securities, feature data, model inventory and SHA-256 checksums |
 | [Reports and results](reports/) · [Daily accounts](evidence/) · [Exploratory experiments](experiments/README.md) | Verify the main comparisons and inspect alternative features, training windows and risk rules |
 
 ## Download Models

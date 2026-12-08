@@ -45,7 +45,7 @@ RL_PY="${XDG_CACHE_HOME:-$HOME/.cache}/kospi-paper-sb2/author37/bin/python"
 
 ## Replay trades with saved models
 
-`prepare_data.py` builds and verifies the input files from the original study's prices and the follow-up Naver price series. `download_models.py` downloads the trained models and selection records and checks their SHA-256 hashes. [Code and data sources](../Project/SOURCES.md) · [Follow-up data preparation](../data/post2020/metadata.json) · [Download models](https://github.com/icloud21/CSEG516_RL_Project/releases/tag/report-v1-models) · [Model checksums](../models/manifest.json)
+`prepare_data.py` builds and verifies the input files from the original study's prices and the follow-up Naver price series. `download_models.py` downloads the trained models and selection records and checks their SHA-256 hashes. [Code and data sources](../Project/SOURCES.md) · [Follow-up prices, source links and checksums](../data/post2020/) · [Download models](https://github.com/icloud21/CSEG516_RL_Project/releases/tag/report-v1-models) · [Model checksums](../models/manifest.json)
 
 For both evaluation periods, the final command checks daily account values for same-close execution, next-open execution and the higher-cost scenario against the archived records.
 
