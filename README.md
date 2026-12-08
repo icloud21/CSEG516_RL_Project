@@ -4,7 +4,7 @@ Sogang University · Introduction to Reinforcement Learning · Fall 2026
 
 [Final report (PDF, Korean)](CSEG516_Report.pdf) · [Submission slides (PPTX, Korean)](CSEG516_Report.pptx) · [Results by seed (CSV)](reports/paired-seed-results.csv) · [Results tables (HTML)](https://github.com/icloud21/CSEG516_RL_Project/raw/refs/heads/main/experiment_results.html)
 
-## Research Question
+## Project Goal
 
 When two KOSPI stocks receive the same buy signal, should a trading agent buy the same number of shares or spend roughly the same amount of Korean won (KRW)? We trained both order-sizing rules with the same five seeds on a fixed set of 30 stocks. Orders were decided at the previous close and filled at the next opening price.
 
