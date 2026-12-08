@@ -87,7 +87,7 @@ The output directory includes `next-open-crossover-by-seed.csv` (four accounts f
 
 ## Replay the algorithm and discount experiments
 
-Run from the repository root. The daily accounts are included in Git. Python 3.10+ with NumPy can recompute both tables without downloading model weights.
+The policy comparison on report page 19 uses the original-period and follow-up model banks. The PPO2 discount study is a supplementary repository experiment. The daily accounts for both are included in Git. Run the checks from the repository root with Python 3.10+ and NumPy.
 
 ```bash
 PAIRED=Project/post2020/paired_order_training

@@ -26,20 +26,19 @@ The published Korean study used share-based orders and selected one of three tra
 | 2016-01-04 to 2020-08-13 | +60.49% | +107.25% | +46.76 pp | +67.61% |
 | 2020-09-01 to 2025-12-30 | +10.72% | +38.41% | +27.70 pp | +90.04% |
 
-The trading columns show the five-seed mean cumulative net return. The paired difference is computed before rounding and expressed in percentage points (pp). Buy and hold invests equal amounts in the same 30 stocks at entry and keeps the positions. KRW sizing beat share sizing in all five pairs in both periods. Buy and hold outperformed both strategies in the follow-up. [Seed-level results and calculation example](evidence/README.md#results-by-seed) · [Year-end accounts](reports/next-open-year-ends.csv)
+The trading columns show the five-seed mean cumulative net return. The paired difference is computed before rounding and expressed in percentage points (pp). Buy and hold invests equal amounts in the same 30 stocks at entry and keeps the positions. KRW sizing beat share sizing in all five pairs in both periods. Buy and hold outperformed both strategies in the follow-up. The follow-up period also informed strategy development, so performance on an untouched period remains to be tested. [Seed-level results and calculation example](evidence/README.md#results-by-seed) · [Year-end accounts](reports/next-open-year-ends.csv)
 
 ![Cumulative net returns for share-sized orders, KRW-sized orders and equal-weight buy and hold in both evaluation periods](reports/figures/next-open-returns.png)
 
-Stocks in the daily top ten by previous closing price received 73.62% of purchase spending under share sizing and 31.50% under KRW sizing in the first period. The corresponding figures were 68.47% and 30.42% in the follow-up. Both 95% intervals for the return difference included zero when trading dates were resampled in 20-day blocks. The follow-up period also informed strategy development, so performance on an untouched period remains to be tested. [Purchase spending by price group](evidence/data/purchase_krw_by_price_group.csv) · [Return-difference intervals](reports/next-open-crossover-intervals.csv)
-
-## Further experiments
+## Analysis in the report
 
 | Report pages | Comparison and finding | Evidence |
 |---|---|---|
 | 15–18 | Swapped sizing first in execution, then in validation, then in training. The largest step in this sequence was training in the first period (+40.35 pp) and execution in the follow-up (+38.59 pp). | [Per-seed returns for all four accounts](reports/next-open-crossover-by-seed.csv) · [Model selections](evidence/data/open_cross_selections.csv) · [Supplementary close-price test](Project/post2020/paired_order_training/results/order_pipeline_comparison.json) |
-| 19–20 | Compared selecting a policy every window with using one algorithm throughout. Sharpe selection led in the first period (+107.25%) and DDPG alone led in the follow-up (+47.71%). | [Policy results](Project/post2020/paired_order_training/next_open/single_policy_ablation/results/summary.csv) |
-| 21–22 | Tested whether emphasizing near-term rewards helped by lowering PPO2’s discount from 0.99 to 0.95. Mean return with Sharpe selection fell in both periods, by 21.66 pp and 1.72 pp respectively. | [Discount results and intervals](Project/post2020/paired_order_training/ppo_discount/results/summary.csv) |
-| 23–25 | Tested extra indicators before fixing the 181 inputs. Also checked purchase allocation, higher costs and uncertainty across market dates. | [Exploratory experiments](experiments/README.md) · [Daily accounts and metrics](evidence/README.md) |
+| 19 | Sharpe selection led in the first period and DDPG alone led in the follow-up. Choosing by validation return yielded a lower mean return than choosing by Sharpe in both periods. | [Policy and selection results](Project/post2020/paired_order_training/next_open/single_policy_ablation/results/summary.csv) |
+| 20 | Across five seeds, the ten stocks with the highest previous close received an average of 73.62% of purchase spending under share sizing and 31.50% under KRW sizing in the first period (68.47% and 30.42% in the follow-up). Both 95% intervals for the return difference included zero when trading dates were resampled in 20-day blocks. | [Purchases by price group](evidence/data/purchase_krw_by_price_group.csv) · [Seed and trading-day intervals](reports/next-open-crossover-intervals.csv) |
+
+The repository also includes the [PPO2 discount experiment](Project/post2020/paired_order_training/ppo_discount/README.md) and [exploratory input indicators and trading rules](experiments/README.md).
 
 ## Reproduce the results
 
