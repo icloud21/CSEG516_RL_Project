@@ -2,7 +2,9 @@
 
 Sogang University · Introduction to Reinforcement Learning · Fall 2026
 
-[Final report (PDF, Korean)](CSEG516_Report.pdf) · [Editable slides (PPTX)](CSEG516_Report.pptx) · [Results by seed (CSV)](reports/paired-seed-results.csv) · [Download results tables (HTML)](https://github.com/icloud21/CSEG516_RL_Project/raw/refs/heads/main/experiment_results.html)
+[Submission slides (PPTX)](CSEG516_Report.pptx) · [Final report (PDF, Korean)](CSEG516_Report.pdf) · [Results by seed (CSV)](reports/paired-seed-results.csv) · [Download results tables (HTML)](https://github.com/icloud21/CSEG516_RL_Project/raw/refs/heads/main/experiment_results.html)
+
+The submission slides preserve the PDF layout and include clickable references. To edit individual text boxes or charts, use the [editable PowerPoint source](reports/kospi-rl-order-sizing-editable.pptx).
 
 ## Project goal
 
