@@ -47,7 +47,7 @@ RL_PY="${XDG_CACHE_HOME:-$HOME/.cache}/kospi-paper-sb2/author37/bin/python"
 
 `prepare_data.py` builds and verifies the input files from the original study's prices and the follow-up Naver price series. `download_models.py` downloads the trained models and selection records and checks their SHA-256 hashes. [Code and data sources](../Project/SOURCES.md) · [Follow-up prices, source links and checksums](../data/post2020/) · [Download models](https://github.com/icloud21/CSEG516_RL_Project/releases/tag/report-v1-models) · [Model checksums](../models/manifest.json)
 
-For both evaluation periods, the final command checks daily account values for same-close execution, next-open execution and the higher-cost scenario against the archived records.
+Use `RL_PY` from the CPU setup above and `.venv-check` from [the report check](#verify-the-report-and-regenerate-the-chart). The final command compares every daily strategy account value against the archived records for both periods, including the next-open and higher-cost runs.
 
 ```bash
 python3 scripts/prepare_data.py --period all
@@ -65,7 +65,7 @@ python3 scripts/download_models.py --group early
 .venv-check/bin/python evidence/verify_replay.py --stage close
 ```
 
-With seed 84217, `"$RL_PY" evaluate.py --stage close --seed 84217 --workers 2` repeated model selection and trading for both order rules. All 2,268 daily account values matched across 1,134 trading days and two accounts (maximum absolute error KRW 0). The share-based strategy returned +35.34% and the KRW-based strategy returned +131.45%. [Archived daily account values](../evidence/data/notebook_close.csv.gz)
+On 8 December 2026 we tested these commands in a fresh clone on Ubuntu under WSL2 using the public sources and an empty package cache. All 30 Naver downloads matched their recorded SHA-256 hashes. The complete 2009–2025 price panel also matched the experiment snapshot. In the follow-up period, all 13,070 daily account values (two strategies × five seeds × 1,307 days) matched the published accounts exactly. Mean cumulative returns were +10.72% for share-sized orders and +38.41% for KRW-sized orders. [Data sources and panel checksum](../data/post2020/) · [Published follow-up accounts](../evidence/data/open_late_10bp.csv.gz)
 
 To check the ten independent retraining runs (mean return +66.31%), replay the model selections using their original validation records and execute the archived orders. The full model download above already includes the baseline group.
 

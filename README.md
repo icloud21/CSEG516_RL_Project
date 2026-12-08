@@ -75,7 +75,7 @@ python3 -m venv .venv-check
 .venv-check/bin/python evidence/verify_report.py
 ```
 
-A successful check ends with `All report checks passed.` It reads the published daily accounts, including both new experiments. To repeat policy selection and trading from weights, follow the replay guide. It includes price preparation, the pinned CPU environment and the command to retrain PPO2 at 0.95. [Replay the algorithm and discount experiments](scripts/README.md#replay-the-algorithm-and-discount-experiments) · [Train the original candidates](scripts/README.md#train-from-scratch)
+A successful check ends with `All report checks passed.` It reads the published daily accounts. To generate new trades, [install the CPU environment](scripts/README.md#install-the-training-environment), then run the four commands under [Replay trades with saved models](scripts/README.md#replay-trades-with-saved-models). They fetch the original prices, the 30 follow-up Naver series and the trained models over the internet. [Algorithm and discount experiments](scripts/README.md#replay-the-algorithm-and-discount-experiments) · [Train from scratch](scripts/README.md#train-from-scratch)
 
 To repeat the next-open crossover with the prepared prices and downloaded weights, use the training interpreter defined in the setup guide.
 
