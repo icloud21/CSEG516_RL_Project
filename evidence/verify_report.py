@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 import numpy as np
 
 DATA = Path(__file__).resolve().parent / "data"
+ROOT = DATA.parents[1]
 REV = "7f34003a422470140d7ba94b474bde7ecaae6879"
 SEEDS = [84217, 156419, 237467, 318721, 409261]
 START = 1e9
@@ -186,9 +187,80 @@ def market_time_interval(log_returns, block=20, draws=20000):
     return np.quantile(differences, [.025, .975])
 
 
+def check_close_order_stages():
+    path = ROOT / 'Project/post2020/paired_order_training/results/order_pipeline_comparison.json'
+    periods = json.loads(path.read_text(encoding='utf-8'))
+    arms = ('share_everywhere', 'won_validation_trading', 'won_everywhere')
+    for period, published_changes in [('early', [7.95, 38.16]), ('late', [31.86, 1.12])]:
+        experiment = periods[period]
+        records = experiment['pairs']
+        check([r['seed'] for r in records] == SEEDS, 'Unexpected supplementary close-price seed order')
+        returns = np.array([[r[a] for a in arms] for r in records])
+        means = [experiment['mean_returns_pct'][a] for a in arms]
+        np.testing.assert_allclose(returns.mean(axis=0), means, rtol=0, atol=1e-9)
+        changes = np.diff(returns, axis=1)
+        expectation('Supplementary close / ' + period + ' adjacent changes (pp)', changes.mean(axis=0), published_changes)
+        for values, effect in zip(changes.T, ('execution_and_selection_pp', 'training_only_pp')):
+            reported = experiment['effects'][effect]
+            margin = T_DF4 * values.std(ddof=1) / np.sqrt(len(values))
+            np.testing.assert_allclose(values.mean() + np.array([-margin, margin]), reported['ci95_pp'], rtol=0, atol=1e-9)
+            check(int((values > 0).sum()) == reported['improved_pairs'], 'Incorrect close-price pair count')
+
+
+def check_open_order_stages(period, dates, base_nav, old_picks):
+    arms = ('share', 'fixed', 'reselected', 'won')
+    columns = [f'{stage}_{seed}' for seed in SEEDS for stage in arms[1:3]]
+    new_dates, new_nav = trajectories('open_cross_' + period, period, columns)
+    np.testing.assert_array_equal(new_dates, dates)
+    accounts = [base_nav[:, :5], new_nav[:, 0::2], new_nav[:, 1::2], base_nav[:, 5:10]]
+    records = [r for r in rows(ROOT / 'reports/next-open-crossover-by-seed.csv') if r['period'] == period]
+    check([int(r['seed']) for r in records] == SEEDS, 'Unexpected crossover seed order: ' + period)
+    stage_returns = []
+    for arm, nav in zip(arms, accounts):
+        returns, drawdowns = account_metrics(nav)
+        stage_returns.append(returns)
+        for metric, actual in [('return_pct', returns), ('mdd_pct', drawdowns)]:
+            published = [float(r[f'{arm}_{metric}']) for r in records]
+            np.testing.assert_allclose(actual, published, rtol=0, atol=1e-8)
+    adjacent = np.diff(stage_returns, axis=0)
+    np.testing.assert_allclose(adjacent.sum(axis=0), stage_returns[-1] - stage_returns[0], rtol=0, atol=1e-9)
+    if period == 'early':
+        endpoints, effects, different = [60.49, 56.50, 66.90, 107.25], [-3.99, 10.41, 40.35], 37
+    else:
+        endpoints, effects, different = [10.72, 49.31, 40.84, 38.41], [38.59, -8.47, -2.43], 40
+    expectation(f'Next-open crossover / {period} mean returns (%)', np.mean(stage_returns, axis=1), endpoints)
+    expectation(f'Next-open crossover / {period} adjacent changes (pp)', adjacent.mean(axis=1), effects)
+    for label, gains in zip(('new order rule', 'new validation', 'new training'), adjacent):
+        mean = gains.mean()
+        margin = T_DF4 * gains.std(ddof=1) / np.sqrt(len(gains))
+        print(f'Next-open crossover / {period} / {label}: {mean:+.2f} pp '
+              f'[{mean-margin:+.2f}, {mean+margin:+.2f}], {np.count_nonzero(gains > 0)}/5')
+
+    published = [r for r in old_picks if r['period'] == period]
+    picks = [r for r in rows(DATA / 'open_cross_selections.csv') if r['period'] == period]
+    check(len(picks) == len(published), 'Missing crossover selection windows: ' + period)
+    keys = ('seed', 'fold', 'validation_start', 'validation_end', 'trade_start', 'trade_end')
+    for base, cross in zip(published, picks):
+        check(all(base[k] == cross[k] for k in keys), 'Crossover validation/trading calendar mismatch')
+        for old_name, new_name in [('share_winner', 'fixed_winner'), ('won_winner', 'won_winner')]:
+            check(base[old_name].replace('PPO2', 'PPO') == cross[new_name], 'Frozen control policy mismatch')
+        # Mirror the published Sharpe selection rule, including ties and undefined scores.
+        ppo, a2c, ddpg = [float(cross['validation_score_' + name]) for name in ('PPO', 'A2C', 'DDPG')]
+        winner = 'DDPG'
+        if ppo >= a2c and ppo >= ddpg:
+            winner = 'PPO'
+        elif a2c > ppo and a2c > ddpg:
+            winner = 'A2C'
+        check(cross['reselected_winner'] == winner, 'Reselected policy differs from archived validation scores')
+    check(sum(p['fixed_winner'] != p['reselected_winner'] for p in picks) == different,
+          'Unexpected number of changes from KRW revalidation: ' + period)
+    print(f'Next-open crossover / {period}: checked {len(picks)} selections and all 20 accounts')
+
+
 def run_tests(online):
     check_integrity()
     author_endpoints(online)
+    check_close_order_stages()
     _, independent = trajectories("independent_close", "notebook", ["batch%d_run%d" % (g, r)
         for g in (1, 2) for r in range(1, 6)])
     independent_gains, _ = account_metrics(independent)
@@ -219,6 +291,7 @@ def run_tests(online):
     for period, ref in reference.items():
         days, nav = trajectories("open_" + period + "_10bp", period, PAIR_COLS + ["hold"])
         check_policy_selections(selections, period, days, ref["selections"])
+        check_open_order_stages(period, days, nav, selections)
         label = "Next open / " + period
         seed_statistics(nav, label, ref)
         expectation(label + " hold (%)", account_metrics(nav[:, -1:])[0], ref["hold"])
@@ -247,6 +320,13 @@ def run_tests(online):
         _, fee_nav = trajectories("open_" + period + "_30bp", period, PAIR_COLS)
         seed_statistics(fee_nav, label + " fee 0.30%", ref["fee"])
     check_celltrion_sensitivity()
+    from export_next_open_diagnostics import year_ends
+    check((ROOT / 'reports/next-open-year-ends.csv').read_text(encoding='utf-8') == year_ends(),
+          'Calendar-year table differs from the archived daily accounts')
+    print('Verified all calendar-year rows from the daily next-open accounts.')
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from summarize_open_crossover import verify_intervals
+    verify_intervals()
 
 
 if __name__ == "__main__":

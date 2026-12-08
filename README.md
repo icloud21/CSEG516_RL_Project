@@ -2,98 +2,85 @@
 
 Sogang University · Introduction to Reinforcement Learning · Fall 2026
 
-[Final report (PDF, Korean)](CSEG516_Report.pdf) · [Submission slides (PPTX, Korean)](CSEG516_Report.pptx) · [Download the results tables (HTML)](https://github.com/icloud21/CSEG516_RL_Project/raw/refs/heads/main/experiment_results.html) · [Results by seed (CSV)](reports/paired-seed-results.csv)
+[Final report (PDF, Korean)](CSEG516_Report.pdf) · [Submission slides (PPTX, Korean)](CSEG516_Report.pptx) · [Results by seed (CSV)](reports/paired-seed-results.csv) · [Results tables (HTML)](https://github.com/icloud21/CSEG516_RL_Project/raw/refs/heads/main/experiment_results.html)
 
-## Project Overview
+## Research Question
 
-When two stocks receive buy signals of equal strength, should an agent buy the same number of shares or invest roughly the same amount of Korean won (KRW)? We compare the cumulative returns of these two rules on 30 KOSPI stocks.
+When two KOSPI stocks receive the same buy signal, should a trading agent buy the same number of shares or spend roughly the same amount of Korean won (KRW)? We trained both order-sizing rules with the same five seeds on a fixed set of 30 stocks. Orders were decided at the previous close and filled at the next opening price.
 
-| Experiment | Design or result |
-|---|---|
-| Replication | Recalculating the five published accounts gave a mean return of +84.725%. Ten independent runs using the authors’ training functions and our reconstructed environment averaged +66.31%. [Published accounts, p. 5](CSEG516_Report.pdf#page=5) · [Independent retraining, p. 8](CSEG516_Report.pdf#page=8) |
-| Order sizing | We trained each rule separately using the same five seeds, 181 inputs and training budget. Both used the same risk-triggered liquidation rule during validation and trading. [Implementation and sources, p. 4](CSEG516_Report.pdf#page=4) |
-| Model selection | Of A2C, PPO2, and DDPG, the model with the highest Sharpe ratio on the preceding 63 trading days traded the next window. [Selections by window and seed (CSV)](evidence/data/next_open_policy_selections.csv) |
+![Cumulative net returns for share-sized orders, KRW-sized orders and equal-weight buy and hold in both evaluation periods](reports/figures/next-open-returns.png)
 
-![Separate training for the two order-sizing rules, model selection, and evaluation at the close or next open](diagram.png)
+| Next-open evaluation | Share-sized orders | KRW-sized orders | Paired difference | Equal-weight buy and hold |
+|---|---:|---:|---:|---:|
+| 2016-01-04 to 2020-08-13 | +60.49% | +107.25% | +46.76 pp | +67.61% |
+| 2020-09-01 to 2025-12-30 | +10.72% | +38.41% | +27.70 pp | +90.04% |
 
-## Project Structure
+Differences use unrounded returns and are shown in percentage points (pp). KRW sizing earned a higher net return in all five seed pairs in each period. Its cumulative return was 2.16 pp ahead of buy and hold at the end of 2024 and 51.63 pp behind at the end of 2025. In 2025 alone, the KRW strategy gained 9.90% and buy and hold gained 53.35%. [Year-end accounts](reports/next-open-year-ends.csv)
 
-| Purpose | Files |
-|---|---|
-| Train models and replay trades | [Training script](train.py) · [Evaluation script](evaluate.py) |
-| Trading environment, data, and weights | [Implementation](Project/) · [Price data and preprocessing metadata](data/) · [Model files and checksums](models/) |
-| Results and verification | [Reports and results](reports/) · [Exploratory experiments](experiments/README.md) · [Daily account records](evidence/) |
+Both 95% intervals obtained by resampling trading dates in 20-day blocks included zero for the KRW-minus-share difference. The follow-up period was also used in strategy development. [Daily accounts and confidence intervals](evidence/README.md)
 
-## Model Weights
+## Which Stage Changed the Return?
 
-[Original study period · 540 models](https://github.com/icloud21/CSEG516_RL_Project/releases/download/report-v1-models/paired-early.zip) · [Follow-up period · 630 models](https://github.com/icloud21/CSEG516_RL_Project/releases/download/report-v1-models/paired-late.zip) · [Independent replications · 540 models](https://github.com/icloud21/CSEG516_RL_Project/releases/download/report-v1-models/baseline-replications.zip) · [Exploratory model releases](https://github.com/icloud21/CSEG516_RL_Project/releases/tag/exploration-v1-models)
+Each column below adds one change to the previous one. The first switch keeps the same model and random draws for each window. Different fills change the cash and holdings available to the policy on later days. All four accounts trade at the next open.
 
-## Setup
+| Mean cumulative return | Share sizing throughout | Execute in KRW | Also select in KRW | Also train in KRW |
+|---|---:|---:|---:|---:|
+| 2016–2020 | +60.49% | +56.50% | +66.90% | +107.25% |
+| 2020–2025 | +10.72% | +49.31% | +40.84% | +38.41% |
 
-To verify the report, use Python 3.10 or later on Linux or Ubuntu under WSL2.
+In the first period, changing the training rule after switching execution and validation added 40.35 pp. In the follow-up, changing execution alone added 38.59 pp, and changing training last reduced the mean by 2.43 pp. These contrasts describe this order of changes on the two observed histories. [Results by seed](reports/next-open-crossover-by-seed.csv) · [Paired-seed and trading-date intervals](reports/next-open-crossover-intervals.csv) · [Validation selections](evidence/data/open_cross_selections.csv)
+
+## Experiment Design
+
+- A2C, PPO2 and DDPG each map the same 181 inputs to 30 continuous order signals. Every 63 trading days the policy with the highest validation Sharpe ratio trades the following window. Both pipelines apply the same trading costs and risk-triggered liquidation. [Policy selections by window and seed](evidence/data/next_open_policy_selections.csv)
+- The share rule takes the absolute integer signal as the order quantity. The KRW rule multiplies that quantity by the previous mean closing price of the 30 stocks and divides by the stock’s previous closing price, rounding down. Quantities are integer units at corporate-action-adjusted prices. [Order sizing](Project/post2020/half_risk/paper/paper_comparison.py) · [Price-unit definition](data/post2020/metadata.json)
+- Recalculating the five published accounts reproduced their mean return of +84.725%. Ten independent runs with the authors’ training functions and our reconstruction of the environment averaged +66.31%. A separate five-seed pairwise comparison under same-close execution returned +58.41% for share sizing and +104.36% for KRW sizing. [Code and data attribution](Project/SOURCES.md) · [Replication evidence](evidence/)
+- In a supplementary close-price experiment, validation and execution both used KRW orders. Switching training from share to KRW sizing added 38.16 pp in 2016–2020 and 1.12 pp in 2020–2025. This experiment used its own close-price trading calendar. [Supplementary results by seed](Project/post2020/paired_order_training/results/order_pipeline_comparison.json)
+
+<details>
+<summary>Training settings and replay checks</summary>
+
+| Model | Steps per window | Settings |
+|---|---:|---|
+| A2C | 30,000 | 5-step rollouts, learning rate 0.0007 |
+| PPO2 | 99,968 | 128-step rollouts, 8 minibatches, 4 epochs per update, entropy coefficient 0.005 |
+| DDPG | 10,000 | Batch size 128, actor learning rate 0.0001, critic learning rate 0.001 |
+
+Initial capital was KRW 1 billion. Each trade cost 0.10% of its value per side. The reward was the daily change in portfolio value multiplied by 0.0001, with a discount factor of 0.99. The next-open evaluation used the candidates trained with close-price execution. Tradable days were identified retrospectively from daily prices and volume. Six of the 1,170 candidate models were retrained in a fresh environment across two representative windows and their weights matched. [Training implementation](Project/post2020/half_risk/paper/paired_training/train.py)
+
+![Training, validation and execution for the two order-sizing rules](diagram.png)
+
+</details>
+
+## Reproduce the Results
+
+To recalculate the report tables from the published daily accounts, use Python 3.10 or newer on Linux or Ubuntu under WSL2.
 
 ```bash
 git clone https://github.com/icloud21/CSEG516_RL_Project.git
 cd CSEG516_RL_Project
 python3 -m venv .venv-check
 .venv-check/bin/python -m pip install -r requirements.txt
-```
-
-## Usage
-
-```bash
 .venv-check/bin/python evidence/verify_report.py
 ```
 
-A successful run ends with `All report checks passed.` [Install the training environment](scripts/README.md#install-the-training-environment) · [Replay trades with saved models](scripts/README.md#replay-trades-with-saved-models) · [Train from scratch](scripts/README.md#train-from-scratch)
+A successful check ends with `All report checks passed.` It covers the daily accounts, the five paired seeds, model selection and year-end returns. [Install the training environment](scripts/README.md#install-the-training-environment) · [Replay saved models](scripts/README.md#replay-trades-with-saved-models) · [Train from scratch](scripts/README.md#train-from-scratch)
 
-## Hyperparameters
+To repeat the next-open crossover with the prepared prices and downloaded weights, use the training interpreter defined in the setup guide.
 
-| Model | Training steps per window | Settings |
-|---|---:|---|
-| A2C | 30,000 | 5-step rollouts, learning rate 0.0007 |
-| PPO2 | 99,968 | 128-step rollouts, 8 minibatches, 4 epochs per update, entropy coefficient 0.005 |
-| DDPG | 10,000 | Batch size 128, actor learning rate 0.0001, critic learning rate 0.001 |
+```bash
+"$RL_PY" scripts/replay_open_crossover.py --workers 4 --output reproduction-output/open-crossover
+```
 
-Initial capital was KRW 1 billion. Each trade incurred a fee of 0.10% of its value. The discount factor was 0.99, and the reward was the daily change in portfolio value multiplied by 0.0001. [Training implementation](Project/post2020/half_risk/paper/paired_training/train.py)
-
-## Evaluation Metrics
-
-| Metric | Definition |
+| Repository files | Purpose |
 |---|---|
-| Cumulative return and paired difference | Final gain or loss as a percentage of initial capital. For each seed, subtract the share-based return from the KRW-based return, in percentage points (pp). |
-| Run-to-run variation and drawdown | Sample standard deviation of returns across five seeds, and the mean of the five accounts’ maximum peak-to-trough declines. |
-| 95% confidence interval | A paired t interval across five seeds for each comparison. For next-open trades, a second interval uses 20,000 bootstrap samples of 20-trading-day blocks shared by both strategies. |
+| [Training](train.py) · [Evaluation](evaluate.py) · [Implementation](Project/) | Learn the policies and replay their orders |
+| [Price data](data/) · [Model manifests](models/) | Preprocessing metadata, model inventory and SHA-256 checksums |
+| [Reports and results](reports/) · [Daily accounts](evidence/) · [Exploratory experiments](experiments/README.md) | Verify the main comparisons and inspect alternative features, training windows and risk rules |
 
-[Metric definitions and verification data](evidence/README.md)
+## Download Models
 
-## KRW-Based Order Sizing
-
-| Rule | Number of shares requested |
-|---|---|
-| Share-based | Absolute value of the integer trading signal |
-| KRW-based | Absolute signal × previous day's mean closing price across all 30 stocks ÷ the stock's previous closing price, rounded down to whole shares |
-
-[Order-sizing implementation](Project/post2020/half_risk/paper/paper_comparison.py)
-
-| Execution and period | Share-based | KRW-based | Mean difference | Equal-weight buy and hold |
-|---|---:|---:|---:|---:|
-| Same-day close · 2016-01-05 to 2020-08-14 | +58.41% | +104.36% | +45.95 pp | — |
-| Next open · 2016-01-04 to 2020-08-13 | +60.49% | +107.25% | +46.76 pp | +67.61% |
-| Next open · 2020-09-01 to 2025-12-30 | +10.72% | +38.41% | +27.70 pp | +90.04% |
-
-- KRW-based orders outperformed share-based orders for all five seed pairs in each comparison. Buy and hold had the highest return in the follow-up period.
-- In both next-open tests, the 95% block-bootstrap interval for the return difference included zero. We also used the follow-up period to develop the strategy. Its performance on a new period remains untested.
-
-<details>
-<summary>Execution and retraining checks</summary>
-
-- Models trained with closing-price execution were evaluated using the previous close to decide and the next open to trade. Tradable days were identified retrospectively from daily market data.
-- Saved models were replayed over both periods. In a fresh environment, six of the 1,170 candidate models were retrained across two representative windows and their weights matched.
-
-</details>
-
-![Cumulative returns for share-based orders, KRW-based orders, and buy and hold in both evaluation periods](reports/figures/next-open-returns.png)
+[Original period · 540 candidate models](https://github.com/icloud21/CSEG516_RL_Project/releases/download/report-v1-models/paired-early.zip) · [Follow-up · 630 candidate models](https://github.com/icloud21/CSEG516_RL_Project/releases/download/report-v1-models/paired-late.zip) · [Independent replications · 540 models](https://github.com/icloud21/CSEG516_RL_Project/releases/download/report-v1-models/baseline-replications.zip) · [Exploratory models](https://github.com/icloud21/CSEG516_RL_Project/releases/tag/exploration-v1-models)
 
 ## References
 

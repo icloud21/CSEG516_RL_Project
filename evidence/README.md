@@ -31,6 +31,14 @@ Each row compares share-based and KRW-based orders for one matching seed. There 
 
 To regenerate the table from the repository root, run `python evidence/export_seed_results.py`.
 
+## Separating execution, selection and training
+
+The next-open crossover follows four accounts per seed. A uses share sizing throughout. B keeps A’s selected policy and inference random draws but executes in KRW. C uses the same share-trained candidates, selects them using KRW validation and executes in KRW. D uses KRW-trained candidates under the same validation and execution rules. Every account carries its own cash and positions forward. A different fill can therefore change the policy’s next input and order. [Crossover replay](../scripts/replay_open_crossover.py) · [Results by seed](../reports/next-open-crossover-by-seed.csv)
+
+The original A and D daily values are in `data/open_{early,late}_10bp.csv.gz`. The added B and C accounts are the `fixed_<seed>` and `reselected_<seed>` columns in `data/open_cross_{early,late}.csv.gz`. Each row of the selection file gives the trading window, the three winners and the KRW validation scores of the share-trained candidates. [Window selections](data/open_cross_selections.csv)
+
+Run `python scripts/summarize_open_crossover.py` to check the paired-seed and 20-trading-day block intervals for all four comparisons in each period. These exploratory intervals describe this order of changes. Run `python evidence/export_next_open_diagnostics.py` to verify the year-end returns. After replaying the original next-open accounts, add `--replayed` to check the first differing purchase and the 2025 stock exposure. [Confidence intervals](../reports/next-open-crossover-intervals.csv) · [Year-end returns](../reports/next-open-year-ends.csv) · [First fill and stock exposure](../reports/next-open-replay-diagnostics.json)
+
 ## Policies selected for next-open trading
 
 Each row pairs the two order rules for the same seed and trading window. Five seeds and 18 original-period windows yield 90 pairs. The follow-up period has 21 windows and 105 pairs. For each rule, the model with the highest Sharpe ratio over the preceding 63 validation sessions traded that window. The last trading window in each period ends on the last available evaluation date. [Paired policy selections (CSV)](data/next_open_policy_selections.csv)

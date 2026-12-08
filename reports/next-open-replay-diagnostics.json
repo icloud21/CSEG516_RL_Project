@@ -1,0 +1,93 @@
+{
+  "case_selection": "Lowest follow-up seed, first opening, lowest ticker with different filled quantities.",
+  "seed": 84217,
+  "decision_date": 20200831,
+  "fill_date": 20200901,
+  "ticker": "005380",
+  "prior_close_krw": 176500.0,
+  "prior_market_mean_close_krw": 216245.200223,
+  "opening_price_krw": 178500.0,
+  "fee_per_side": 0.001,
+  "first_fill": {
+    "share": {
+      "policy": "A2C",
+      "inferred_integer_signal": 10,
+      "filled_adjusted_units": 10,
+      "gross_krw": 1785000.0,
+      "fee_krw": 1785.0,
+      "all_orders_ending_cash_krw": 979350050.14
+    },
+    "won": {
+      "policy": "A2C",
+      "inferred_integer_signal": 10,
+      "filled_adjusted_units": 12,
+      "gross_krw": 2142000.0,
+      "fee_krw": 2142.0,
+      "all_orders_ending_cash_krw": 978228673.4
+    }
+  },
+  "calendar_year": 2025,
+  "trading_days": 242,
+  "closing_exposure_by_seed": {
+    "share_84217": {
+      "mean_closing_invested_pct": 51.171975,
+      "full_cash_days": 50,
+      "risk_days": 50,
+      "full_cash_and_risk_days": 50
+    },
+    "share_156419": {
+      "mean_closing_invested_pct": 47.411329,
+      "full_cash_days": 50,
+      "risk_days": 50,
+      "full_cash_and_risk_days": 50
+    },
+    "share_237467": {
+      "mean_closing_invested_pct": 50.461555,
+      "full_cash_days": 50,
+      "risk_days": 50,
+      "full_cash_and_risk_days": 50
+    },
+    "share_318721": {
+      "mean_closing_invested_pct": 30.218514,
+      "full_cash_days": 50,
+      "risk_days": 50,
+      "full_cash_and_risk_days": 50
+    },
+    "share_409261": {
+      "mean_closing_invested_pct": 39.607498,
+      "full_cash_days": 50,
+      "risk_days": 50,
+      "full_cash_and_risk_days": 50
+    },
+    "won_84217": {
+      "mean_closing_invested_pct": 40.316096,
+      "full_cash_days": 50,
+      "risk_days": 50,
+      "full_cash_and_risk_days": 50
+    },
+    "won_156419": {
+      "mean_closing_invested_pct": 32.379744,
+      "full_cash_days": 50,
+      "risk_days": 50,
+      "full_cash_and_risk_days": 50
+    },
+    "won_237467": {
+      "mean_closing_invested_pct": 50.050207,
+      "full_cash_days": 50,
+      "risk_days": 50,
+      "full_cash_and_risk_days": 50
+    },
+    "won_318721": {
+      "mean_closing_invested_pct": 30.282176,
+      "full_cash_days": 50,
+      "risk_days": 50,
+      "full_cash_and_risk_days": 50
+    },
+    "won_409261": {
+      "mean_closing_invested_pct": 40.559698,
+      "full_cash_days": 50,
+      "risk_days": 50,
+      "full_cash_and_risk_days": 50
+    }
+  }
+}

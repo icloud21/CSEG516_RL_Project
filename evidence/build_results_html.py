@@ -9,6 +9,15 @@ from verify_report import (
     market_time_interval, rows, trajectories,
 )
 
+REPORTS = DATA.parents[1] / "reports"
+PERIODS = {"early": "2016–2020", "late": "2020–2025"}
+ARMS = {
+    "share": ("Share baseline", "Shares", "Shares", "Shares"),
+    "fixed": ("Execution changed", "Shares", "Shares", "KRW"),
+    "reselected": ("Selection changed", "Shares", "KRW", "KRW"),
+    "won": ("Training changed", "KRW", "KRW", "KRW"),
+}
+
 
 STYLE = """
 :root { color-scheme: light; --ink: #172f35; --muted: #435c63; --line: #c7d5d4; }
@@ -67,6 +76,61 @@ def replication():
     return table("Cumulative returns with same-day close execution", ["Account group", "Runs", "Mean return (%)", "Sample SD (pp)"], records)
 
 
+def crossover():
+    seed_rows = rows(REPORTS / "next-open-crossover-by-seed.csv")
+    accounts = []
+    for arm, settings in ARMS.items():
+        means = []
+        for period in PERIODS:
+            values = [float(r[arm + "_return_pct"]) for r in seed_rows if r["period"] == period]
+            assert len(values) == len(SEEDS)
+            means.append(signed(np.mean(values)))
+        accounts.append((*settings, *means))
+    result = table("Order units at each stage and mean cumulative return across five seeds",
+                   ["Strategy", "Training", "Validation", "Execution", "2016–2020 (%)", "2020–2025 (%)"], accounts)
+    contrasts = {("share", "fixed"): "Change execution to KRW",
+                 ("fixed", "reselected"): "Also select under KRW orders",
+                 ("reselected", "won"): "Also train under KRW orders",
+                 ("share", "won"): "All three changes together"}
+    distances = []
+    for r in rows(REPORTS / "next-open-crossover-intervals.csv"):
+        seed_ci, block_ci = ([signed(float(r[prefix + side + "_pp"])) for side in ("low", "high")]
+                             for prefix in ("seed_ci_", "block20_ci_"))
+        distances.append((PERIODS[r["period"]], contrasts[r["from_arm"], r["to_arm"]],
+                          signed(float(r["mean_change_pp"])), r["seeds_improved"] + "/5",
+                          " to ".join(seed_ci), " to ".join(block_ci)))
+    intervals = table("Changes in return and paired 95% intervals (percentage points)",
+                      ["Period", "Change", "Mean change", "Seeds improved", "Seed interval", "20-day block interval"],
+                      distances)
+    return f'''<section><h2>Which stage accounted for the return difference?</h2>
+<p>All four strategies decided at the previous close and traded at the next open. First we kept the share-trained model chosen for each window
+and changed only its order calculation. Then we selected among the same candidates using KRW orders in validation.
+Finally we used KRW-trained candidates with the same selection and execution rules.</p>
+{result}{intervals}
+<p>In the first period the largest average gain came when training also used KRW orders. In the follow-up period the share-trained models
+already gained when we changed only the execution rule. Each step measures a change in this sequence. Different fills also change the cash
+and holdings the policy observes the next day.</p>
+<p class="note">The seed interval uses five matched return differences on the observed market path.
+The block interval resamples the same 20-trading-day blocks across accounts 20,000 times. The three stages were examined retrospectively.
+<a href="reports/next-open-crossover-by-seed.csv">Returns by seed</a> · <a href="reports/next-open-crossover-intervals.csv">Interval data</a></p></section>'''
+
+
+def followup_benchmark():
+    records = {r["last_session"][:4]: r for r in rows(REPORTS / "next-open-year-ends.csv") if r["period"] == "late"}
+    periods = [(f"Through year-end {year}", "cumulative", records[year]) for year in ("2024", "2025")]
+    periods.insert(1, ("Calendar year 2025 only", "year_return", records["2025"]))
+    values = []
+    for label, basis, row in periods:
+        won, hold = (float(row[f"{arm}_{basis}_pct"]) for arm in ("won", "hold"))
+        values.append((label, signed(won), signed(hold), signed(won - hold)))
+    benchmark = table("KRW-trained strategy and equal-weight buy and hold in the follow-up period",
+                      ["Measurement period", "KRW return (%)", "Buy and hold (%)", "KRW minus hold (pp)"], values)
+    return f'''<section><h2>How did the buy-and-hold gap change in 2025?</h2>
+<p>The fully KRW-based strategy led at the end of 2024. Buy and hold gained more during 2025 and finished ahead.
+Year-end cumulative returns start on 1 September 2020. Calendar-year returns use each account’s 2024 year-end value as the base.</p>
+{benchmark}<p class="note"><a href="reports/next-open-year-ends.csv">Returns at every year-end</a></p></section>'''
+
+
 def scenario(title, archive, calendar, has_hold):
     cols = PAIR_COLS + (["hold"] if has_hold else [])
     days, nav = trajectories(archive, calendar, cols)
@@ -113,7 +177,10 @@ def main():
 <title>Order sizing for 30 KOSPI stocks · Experimental results</title><style>{STYLE}</style></head>
 <body><main><header><h1>Order sizing for 30 KOSPI stocks</h1>
 <p>For signals of equal strength, one strategy ordered the same number of shares and the other targeted a similar amount in Korean won (KRW).
-Each account started with KRW 1 billion and paid 0.10% of the transaction value on each purchase and sale.</p></header>
+Each account started with KRW 1 billion and paid 0.10% of the transaction value on each purchase and sale.
+Orders used whole units of the adjusted price series. Around corporate actions these units can differ from historical exchange shares.</p></header>
+{crossover()}
+{followup_benchmark()}
 <section><h2>Replication of Table 4</h2><p>The authors’ published accounts cover 2016.01.05 through 2020.08.14 with trades at the closing price.
 The public materials did not include the original model weights, initial random states, or complete Korean trading environment.
 We used the published training functions and reconstructed the trading environment for the independent runs.
@@ -123,7 +190,7 @@ The order-sizing comparison used a separate set of five seeds shared by both str
 Mean maximum drawdown averages the largest peak-to-trough decline of each account. The equal-weight buy-and-hold benchmark holds the same 30 stocks in a single account.</p>
 <p class="note">In the next-open simulations, the strategies chose orders using information available at the previous close. We used opening prices and full-day trading volumes to identify tradable dates retrospectively.
 For Celltrion, we checked dates with zero volume in the original study data against a second daily price series. Actual fills at the open may differ.
-Buy and hold outperformed KRW-based orders in the follow-up period. The block confidence intervals for both next-open periods included zero.</p>
+In both next-open periods the 20-day block interval for the total return difference between the fully KRW-based and fully share-based strategies included zero.</p>
 </footer></main></body></html>
 '''
     output = Path(__file__).resolve().parents[1] / "experiment_results.html"
