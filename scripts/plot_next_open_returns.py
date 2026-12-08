@@ -1,4 +1,5 @@
 """Plot cumulative returns from the daily accounts for both next-open evaluation periods."""
+import argparse
 from datetime import datetime
 from pathlib import Path
 import sys
@@ -7,6 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.ticker import FuncFormatter
 import numpy as np
 
@@ -24,7 +26,58 @@ def read_returns(period):
     return dates, 100 * (levels / START - 1)
 
 
+def plot_korean_report():
+    installed = {font.name for font in font_manager.fontManager.ttflist}
+    family = next((name for name in ("Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", "NanumGothic", "AppleGothic")
+                   if name in installed), None)
+    if family is None:
+        raise SystemExit("Install a Korean font such as Noto Sans CJK KR, then run again.")
+
+    styles = [(0, "주수 주문", "#738589", "--"), (1, "원화 주문", "#12615B", "-"),
+              (2, "동일 비중 단순 보유", "#AC7947", "-.")]
+    panels = [read_returns(period) for period in ("early", "late")]
+    low = min(0, *(np.min(values) for _, values in panels))
+    high = max(np.max(values) for _, values in panels)
+    limits = (25 * np.floor(low / 25), 25 * np.ceil(high / 25))
+    with plt.rc_context({"font.family": family, "axes.unicode_minus": False}):
+        fig, axes = plt.subplots(1, 2, figsize=(12.75, 6.6), sharey=True)
+        fig.subplots_adjust(left=.076, right=.978, top=.77, bottom=.19, wspace=.14)
+        fig.set_facecolor("#EEEEEE")
+        for ax, (dates, returns) in zip(axes, panels):
+            ax.set_facecolor("#EEEEEE")
+            for column, label, color, style in styles:
+                ax.plot(dates, returns[:, column], label=label, color=color,
+                        linestyle=style, linewidth=2.05, zorder=4 if column == 1 else 3)
+            ax.axhline(0, color="#82908E", linewidth=.9)
+            ax.grid(axis="y", color="#CED7D4", linewidth=.8)
+            ax.set_axisbelow(True)
+            ax.set_xlim(dates[0], dates[-1])
+            ax.set_ylim(*limits)
+            ax.set_yticks(np.arange(limits[0], limits[1] + 1, 25))
+            ax.yaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:.0f}%"))
+            ax.xaxis.set_major_locator(mdates.YearLocator())
+            ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+            ax.tick_params(axis="both", labelsize=13, colors="#364A4A", length=0, pad=6)
+            for spine in ax.spines.values():
+                spine.set_visible(False)
+            ax.set_title(f"{dates[0]:%Y.%m} – {dates[-1]:%Y.%m}", loc="left", pad=13,
+                         fontsize=20, fontweight="bold", color="#243E40")
+        fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center",
+                   bbox_to_anchor=(.5, .995), frameon=False, ncol=3, fontsize=17,
+                   columnspacing=2.1, handlelength=2.5)
+        fig.text(.078, .045, "일별 누적수익률 (%)   ·   비용 차감 후   ·   매매 전략은 5개 시드 평균, 단순 보유는 1계좌",
+                 fontsize=14.5, color="#364A4A")
+        destination = ROOT / "reports" / "figures" / "next-open-returns-ko.png"
+        fig.savefig(destination, dpi=170, facecolor=fig.get_facecolor())
+        plt.close(fig)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--language", choices=("en", "ko"), default="en")
+    if parser.parse_args().language == "ko":
+        plot_korean_report()
+        return
     styles = [("#AD462F", "-", "KRW-sized orders"),
               ("#2B5782", "-", "Share-sized orders"),
               ("#417362", "--", "Equal-weight buy and hold")]

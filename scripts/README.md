@@ -28,6 +28,8 @@ Append `--check-author-files` to the last command to verify the Git hashes and e
 .venv-check/bin/python scripts/plot_next_open_returns.py
 ```
 
+For the Korean chart on page 13 of the report, add `--language ko`. The script uses an installed Korean font, such as Noto Sans CJK KR on Linux or Malgun Gothic on Windows.
+
 <a name="학습-환경-설치"></a>
 
 ## Install the training environment
