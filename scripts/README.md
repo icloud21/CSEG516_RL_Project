@@ -56,6 +56,8 @@ python3 scripts/download_models.py
 .venv-check/bin/python evidence/verify_replay.py
 ```
 
+On 8 December 2026 we tested the full two-period replay in a fresh clone on Ubuntu under WSL2 using the public sources and an empty package cache. All 30 Naver downloads matched their recorded SHA-256 hashes. The complete 2009–2025 price panel also matched the experiment snapshot. In the follow-up period, all 13,070 daily account values (two strategies × five seeds × 1,307 days) matched the published accounts exactly. Mean cumulative returns were +10.72% for share-sized orders and +38.41% for KRW-sized orders. [Data sources and panel checksum](../data/post2020/) · [Published follow-up accounts](../evidence/data/open_late_10bp.csv.gz)
+
 To replay only the original study period at the closing price, run these four commands.
 
 ```bash
@@ -65,8 +67,6 @@ python3 scripts/download_models.py --group early
 .venv-check/bin/python evidence/verify_replay.py --stage close
 ```
 
-On 8 December 2026 we tested these commands in a fresh clone on Ubuntu under WSL2 using the public sources and an empty package cache. All 30 Naver downloads matched their recorded SHA-256 hashes. The complete 2009–2025 price panel also matched the experiment snapshot. In the follow-up period, all 13,070 daily account values (two strategies × five seeds × 1,307 days) matched the published accounts exactly. Mean cumulative returns were +10.72% for share-sized orders and +38.41% for KRW-sized orders. [Data sources and panel checksum](../data/post2020/) · [Published follow-up accounts](../evidence/data/open_late_10bp.csv.gz)
-
 To check the ten independent retraining runs (mean return +66.31%), replay the model selections using their original validation records and execute the archived orders. The full model download above already includes the baseline group.
 
 ```bash
@@ -74,6 +74,16 @@ python3 scripts/prepare_data.py --period early
 python3 scripts/download_models.py --group baseline
 "$RL_PY" scripts/replay_baseline_actions.py
 ```
+
+## Replay the four order-sizing combinations
+
+After preparing the prices and the original-period and follow-up model archives above, run this command from the repository root. It keeps the trained candidates fixed for the execution and validation comparisons, then switches to the KRW-trained candidates for the final comparison.
+
+```bash
+"$RL_PY" scripts/replay_open_crossover.py --workers 4 --output reproduction-output/open-crossover
+```
+
+The output directory includes `next-open-crossover-by-seed.csv` (four accounts for each period and seed), daily account values for the two intermediate combinations, and the selected policies for each window. [Published per-seed results](../reports/next-open-crossover-by-seed.csv) · [Account definitions](../evidence/README.md#separating-execution-selection-and-training)
 
 ## Replay the algorithm and discount experiments
 

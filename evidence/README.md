@@ -31,6 +31,10 @@ Each row compares share-based and KRW-based orders for one matching seed. There 
 
 To regenerate the table from the repository root, run `python evidence/export_seed_results.py`.
 
+### Check one result by hand
+
+For the follow-up period, open the daily accounts and find the last row (`20251230`). For seed `84217`, `share_84217` ends at KRW 1,022,436,004 and `won_84217` at KRW 1,484,241,817, rounded to whole won. Divide each by the initial KRW 1 billion, subtract one and multiply by 100. This gives +2.24% and +48.42%, an improvement of 46.18 percentage points for that seed. Repeat for the five matching pairs and average their unrounded differences to obtain the +27.70 pp reported on page 14. The first row is the account value after the first trading day, so use the initial capital as the denominator. [Follow-up daily accounts (CSV.gz)](data/open_late_10bp.csv.gz) · [Per-seed comparison (CSV)](../reports/paired-seed-results.csv)
+
 ## Separating execution, selection and training
 
 The next-open crossover follows four accounts per seed. A uses share sizing throughout. B keeps A’s selected policy and inference random draws but executes in KRW. C uses the same share-trained candidates, selects them using KRW validation and executes in KRW. D uses KRW-trained candidates under the same validation and execution rules. Every account carries its own cash and positions forward. A different fill can therefore change the policy’s next input and order. [Crossover replay](../scripts/replay_open_crossover.py) · [Results by seed](../reports/next-open-crossover-by-seed.csv)
