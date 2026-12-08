@@ -1,0 +1,522 @@
+{
+  "period": "late",
+  "scenario": "strict",
+  "arm": "won",
+  "seed": 318721,
+  "folds": [
+    {
+      "fold": 1,
+      "winner": "A2C",
+      "validation_start": 20200603,
+      "validation_end": 20200831,
+      "trade_start": 20200901,
+      "trade_end": 20201202,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "fe04b1af244d6b69eabba192ad6e275c26133c102900392ddf286305221d4c28",
+        "PPO": "1b35aaa4c14b3a20ad3ad95c829d45c06ff464f6297c65b633dc0b4e4e5c6eb1",
+        "DDPG": "7d6c0e92cdf749b3dd66bc498e0e68097a214ba4e226df4968b274256f4bf2ec"
+      },
+      "training_seeds": {
+        "A2C": 318731,
+        "PPO": 318732,
+        "DDPG": 318733
+      },
+      "scores": {
+        "PPO": 0.03080009484709809,
+        "A2C": 0.23763273751264397,
+        "DDPG": 0.2045290215698814
+      }
+    },
+    {
+      "fold": 2,
+      "winner": "PPO",
+      "validation_start": 20200901,
+      "validation_end": 20201202,
+      "trade_start": 20201203,
+      "trade_end": 20210309,
+      "threshold": 97.16570311330882,
+      "model_sha256": {
+        "A2C": "76a315be059c6e2a6a01a5abc237b6cbffc5e94459cb77a25711b399c0b6f19d",
+        "PPO": "4e6bd0e4974bb73f30d8e7f111a5f2310513fff33ee309c4d433ab9f257d9a58",
+        "DDPG": "30a47bbef2597128d0e1c4703135846f32f320d76388d04abecb0a8c2d7bee4d"
+      },
+      "training_seeds": {
+        "A2C": 318741,
+        "PPO": 318742,
+        "DDPG": 318743
+      },
+      "scores": {
+        "PPO": 0.5199581384018657,
+        "A2C": 0.4889535944030171,
+        "DDPG": 0.3354859815764985
+      }
+    },
+    {
+      "fold": 3,
+      "winner": "A2C",
+      "validation_start": 20201203,
+      "validation_end": 20210309,
+      "trade_start": 20210310,
+      "trade_end": 20210608,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "776892d6a5089902ff46b877e7f846f5c8d3fe37a3d731e83c1bc61812bc0153",
+        "PPO": "07b54cdf5c2a2848c11b2b46affd93cc29d48277d2a409582f527cd0ab18e652",
+        "DDPG": "fca220f82e73ea4e27e5e068d9e1f0a17ac1307bad861be8da0506b681fd3828"
+      },
+      "training_seeds": {
+        "A2C": 318751,
+        "PPO": 318752,
+        "DDPG": 318753
+      },
+      "scores": {
+        "PPO": 0.37548546844223424,
+        "A2C": 0.41204029533808273,
+        "DDPG": 0.38431527802065096
+      }
+    },
+    {
+      "fold": 4,
+      "winner": "DDPG",
+      "validation_start": 20210310,
+      "validation_end": 20210608,
+      "trade_start": 20210609,
+      "trade_end": 20210906,
+      "threshold": 97.16570311330882,
+      "model_sha256": {
+        "A2C": "315f77416c43e2342a069c2b0645ba4c6f371f56e16978cabe000ea76d53d47f",
+        "PPO": "00d2a106b47a83fc13d4d6955252174b8bbd9095f54a1f0af9b1a12437764cd0",
+        "DDPG": "772bab7327d581da802dea3f60c73c329ebba9fb78c1b0d15445c837f7c51889"
+      },
+      "training_seeds": {
+        "A2C": 318761,
+        "PPO": 318762,
+        "DDPG": 318763
+      },
+      "scores": {
+        "PPO": 0.12170269771865787,
+        "A2C": 0.23787113171424754,
+        "DDPG": 0.25977815191471876
+      }
+    },
+    {
+      "fold": 5,
+      "winner": "A2C",
+      "validation_start": 20210609,
+      "validation_end": 20210906,
+      "trade_start": 20210907,
+      "trade_end": 20211209,
+      "threshold": 97.16570311330882,
+      "model_sha256": {
+        "A2C": "3bf0996199e392371ed09ac02a2a8e0d982085b299a850b877b9754426d2db26",
+        "PPO": "2f9ac359963c01998dc9fa0b6634e4e9d6d8c009243fc5e9d6004010346087a4",
+        "DDPG": "e2f2107e37467770a2b82c4df3addb126bfc367b705d2dd082b8a877304ec150"
+      },
+      "training_seeds": {
+        "A2C": 318771,
+        "PPO": 318772,
+        "DDPG": 318773
+      },
+      "scores": {
+        "PPO": -0.22249611126697902,
+        "A2C": 0.05898837310431254,
+        "DDPG": -0.13170071156257263
+      }
+    },
+    {
+      "fold": 6,
+      "winner": "PPO",
+      "validation_start": 20210907,
+      "validation_end": 20211209,
+      "trade_start": 20211210,
+      "trade_end": 20220316,
+      "threshold": 97.16570311330882,
+      "model_sha256": {
+        "A2C": "fc0c0a472e8667d74b933bad7858f765ac687e59ae8c84aa1f55aff3c30c3f10",
+        "PPO": "8e1e855b0d9ff1d80a829fdcf3c5dff2956b1134200138834f9c4c19dc0131a8",
+        "DDPG": "5cc0e7b8eac013778a37b467d811d1a22f2cc9b03f8b97bf2ba2804d21b517e0"
+      },
+      "training_seeds": {
+        "A2C": 318781,
+        "PPO": 318782,
+        "DDPG": 318783
+      },
+      "scores": {
+        "PPO": -0.05268563859188236,
+        "A2C": -0.171391024483745,
+        "DDPG": -0.193522236949628
+      }
+    },
+    {
+      "fold": 7,
+      "winner": "DDPG",
+      "validation_start": 20211210,
+      "validation_end": 20220316,
+      "trade_start": 20220317,
+      "trade_end": 20220616,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "f8b556c87058e0dc74de4492a58dfefa7849864e959c77c4be0bec9bce4e1b02",
+        "PPO": "c15d67bb8ec655d105b9a5185fba4f889fb69bf4657694c7b07aa598cc775b12",
+        "DDPG": "1ba95544337c7df5af945345818dd228ea963422cc9a5e1d74d295cc646492eb"
+      },
+      "training_seeds": {
+        "A2C": 318791,
+        "PPO": 318792,
+        "DDPG": 318793
+      },
+      "scores": {
+        "PPO": -0.2089174016960418,
+        "A2C": -0.12754310846830924,
+        "DDPG": -0.10422712284498842
+      }
+    },
+    {
+      "fold": 8,
+      "winner": "DDPG",
+      "validation_start": 20220317,
+      "validation_end": 20220616,
+      "trade_start": 20220617,
+      "trade_end": 20220916,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "5fe985eb12aa943936fc683c44de8061dada57993e6af4e51dbbbc198a34128f",
+        "PPO": "b12bc4784724cb9fd2fcd196a89a3e62f63e3714ea0c02962a9878baffd58a93",
+        "DDPG": "70e31f4bea10dc995a70017f9cb4aae9fb3139b9503da9e4691e575a30711451"
+      },
+      "training_seeds": {
+        "A2C": 318801,
+        "PPO": 318802,
+        "DDPG": 318803
+      },
+      "scores": {
+        "PPO": -0.1728290178409625,
+        "A2C": -0.33500071458617936,
+        "DDPG": -0.1676044446295842
+      }
+    },
+    {
+      "fold": 9,
+      "winner": "PPO",
+      "validation_start": 20220617,
+      "validation_end": 20220916,
+      "trade_start": 20220919,
+      "trade_end": 20221216,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "24abe783826f447de171149b682b4f1af68a1ef5bf29c34e0ce85c3c0040099c",
+        "PPO": "66c6a002137c781e5682adbacd58b40ea308c8eb347b35c1464f54eeeb4760c3",
+        "DDPG": "204761587bfb369374fa6c009781015335f6375a5b60778cf4a58e1e1a16a2fc"
+      },
+      "training_seeds": {
+        "A2C": 318811,
+        "PPO": 318812,
+        "DDPG": 318813
+      },
+      "scores": {
+        "PPO": -0.02027204286845549,
+        "A2C": -0.06055280118691671,
+        "DDPG": -0.11893935625407485
+      }
+    },
+    {
+      "fold": 10,
+      "winner": "A2C",
+      "validation_start": 20220919,
+      "validation_end": 20221216,
+      "trade_start": 20221219,
+      "trade_end": 20230321,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "b96a7b48438e07f8db11c7f9771384bec81e5cfa587a98910fc42f857d2d6ac6",
+        "PPO": "83f9722c04960d91dce74a15ade12188e9a9694b246fa5b1e409afb2706e0446",
+        "DDPG": "d2d3b8e37669ca6900ce47f8739f9a9fbfcca08ae992dbf5b40791f5bbba16a0"
+      },
+      "training_seeds": {
+        "A2C": 318821,
+        "PPO": 318822,
+        "DDPG": 318823
+      },
+      "scores": {
+        "PPO": 0.08177890343397393,
+        "A2C": 0.1701979349081103,
+        "DDPG": 0.16857132899515354
+      }
+    },
+    {
+      "fold": 11,
+      "winner": "PPO",
+      "validation_start": 20221219,
+      "validation_end": 20230321,
+      "trade_start": 20230322,
+      "trade_end": 20230622,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "a35ebc728048450d8ad1db84e27230ab539fa2e739be78f77e53025cc2d05df7",
+        "PPO": "0a4c3d72d786843ffcff991e64a8f69aa7e7a68ebca2fb610f9c09bc40cb088c",
+        "DDPG": "6ec6a39df96d2fbb6d15bb6ab0d32de0402a74aa484d21b287dd6beccf87450b"
+      },
+      "training_seeds": {
+        "A2C": 318831,
+        "PPO": 318832,
+        "DDPG": 318833
+      },
+      "scores": {
+        "PPO": 0.053676700515558756,
+        "A2C": -0.1992161542591423,
+        "DDPG": -0.0774466599678037
+      }
+    },
+    {
+      "fold": 12,
+      "winner": "PPO",
+      "validation_start": 20230322,
+      "validation_end": 20230622,
+      "trade_start": 20230623,
+      "trade_end": 20230920,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "298b664b3f454c74463f7077ced927176198ef52118c8c1c1a00370084c5ce0c",
+        "PPO": "89e5ee37c7acee23c8ea1c0dd24d716150d68fd921e3a568b5ac9642281593da",
+        "DDPG": "4ea2ef4826d5e479667938277ba560098d2beeb50b1285fad14c6131458bd495"
+      },
+      "training_seeds": {
+        "A2C": 318841,
+        "PPO": 318842,
+        "DDPG": 318843
+      },
+      "scores": {
+        "PPO": 0.01641190710307796,
+        "A2C": -0.188696258991193,
+        "DDPG": -0.034454265438987865
+      }
+    },
+    {
+      "fold": 13,
+      "winner": "A2C",
+      "validation_start": 20230623,
+      "validation_end": 20230920,
+      "trade_start": 20230921,
+      "trade_end": 20231226,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "3586f6be48c40003b56a95e7936047e531c659f5daaa2989741eb4058b8dd5e7",
+        "PPO": "d9e60ad0ec146ffe9260f00cc88aa0bc1c3199809d3bf64d4ec8ee05d25960f1",
+        "DDPG": "335269dc333a8c3262790a428906ae5fb344df8ef31561858f17dba5c1efcb00"
+      },
+      "training_seeds": {
+        "A2C": 318851,
+        "PPO": 318852,
+        "DDPG": 318853
+      },
+      "scores": {
+        "PPO": 0.16606566168241346,
+        "A2C": 0.2568647122404406,
+        "DDPG": 0.0950860982587093
+      }
+    },
+    {
+      "fold": 14,
+      "winner": "DDPG",
+      "validation_start": 20230921,
+      "validation_end": 20231226,
+      "trade_start": 20231227,
+      "trade_end": 20240329,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "5bdbe5db009cc6a03c124ed2c2d64bcdd28e1c724e0679f957bf967343a4c1ac",
+        "PPO": "406c4404203f840a78b9f33095017026008c6d6dad1dae6bbbfa3cf0e4de1afe",
+        "DDPG": "4817c66e40f0c4f79874b53fc4f15fd4799403033cf22173571d4770a6fa8a66"
+      },
+      "training_seeds": {
+        "A2C": 318861,
+        "PPO": 318862,
+        "DDPG": 318863
+      },
+      "scores": {
+        "PPO": 0.18246325914119468,
+        "A2C": 0.15517168691173464,
+        "DDPG": 0.24795155520561055
+      }
+    },
+    {
+      "fold": 15,
+      "winner": "PPO",
+      "validation_start": 20231227,
+      "validation_end": 20240329,
+      "trade_start": 20240401,
+      "trade_end": 20240703,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "29339f27c13605001832d4396aea7166a139b95e8d0b309f74ebe44a995e33b3",
+        "PPO": "d2e400fd3c8388000a0c290d1083777f63bfe8b57d30d17458f4d4be84aa8bd9",
+        "DDPG": "36d0d038f117b8ef783541dd81701306993d9c7c1f934c73daf517e87e1db337"
+      },
+      "training_seeds": {
+        "A2C": 318871,
+        "PPO": 318872,
+        "DDPG": 318873
+      },
+      "scores": {
+        "PPO": 0.25305589337280193,
+        "A2C": 0.15460264285859646,
+        "DDPG": 0.17327412240637866
+      }
+    },
+    {
+      "fold": 16,
+      "winner": "DDPG",
+      "validation_start": 20240401,
+      "validation_end": 20240703,
+      "trade_start": 20240704,
+      "trade_end": 20241008,
+      "threshold": 97.16570311330882,
+      "model_sha256": {
+        "A2C": "5cc77915a265b7b3a4bf44a64e661024ea9afbbdb6cb74e995c4b5b5478a8a12",
+        "PPO": "e9c9d0d5921facae9fda9e79598a250eccf857ae2103362add91d4f0080cb077",
+        "DDPG": "8487d9f84f3b543ef4249a4f55bb5163b8e1aa70cc00c9b628c089af8d6600ac"
+      },
+      "training_seeds": {
+        "A2C": 318881,
+        "PPO": 318882,
+        "DDPG": 318883
+      },
+      "scores": {
+        "PPO": 0.33291940737768205,
+        "A2C": 0.19883242030681758,
+        "DDPG": 0.3537873294181352
+      }
+    },
+    {
+      "fold": 17,
+      "winner": "DDPG",
+      "validation_start": 20240704,
+      "validation_end": 20241008,
+      "trade_start": 20241010,
+      "trade_end": 20250109,
+      "threshold": 97.16570311330882,
+      "model_sha256": {
+        "A2C": "db862e7d5c40fd5ffe2499fe9d7231281299225575034010124676ac04295c8d",
+        "PPO": "26f05d88a0e45c07d5b475e56542c2ebc83a0ece646a05fe13f6ba07fc898da6",
+        "DDPG": "04b380137151bff2537ddea7c205656cc239cb43e282e9c861abaf9635a0ae57"
+      },
+      "training_seeds": {
+        "A2C": 318891,
+        "PPO": 318892,
+        "DDPG": 318893
+      },
+      "scores": {
+        "PPO": 0.0923336971519084,
+        "A2C": -0.06444898352559478,
+        "DDPG": 0.16269503601157725
+      }
+    },
+    {
+      "fold": 18,
+      "winner": "A2C",
+      "validation_start": 20241010,
+      "validation_end": 20250109,
+      "trade_start": 20250110,
+      "trade_end": 20250415,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "de002bb29f02651df516716d5f37b344afdedbe8fec3d945e81e8bc5efc95d89",
+        "PPO": "eab3954b2d01a32d7d23039561ea125440610e83fb80abc1e1917805e3bc375c",
+        "DDPG": "44badfb3008a721b0c99333f5aed49d9ebcc6872acadd9094164ab3a53c07a97"
+      },
+      "training_seeds": {
+        "A2C": 318901,
+        "PPO": 318902,
+        "DDPG": 318903
+      },
+      "scores": {
+        "PPO": -0.022090381669401582,
+        "A2C": 0.15887952999741328,
+        "DDPG": 0.02660458100683975
+      }
+    },
+    {
+      "fold": 19,
+      "winner": "DDPG",
+      "validation_start": 20250110,
+      "validation_end": 20250415,
+      "trade_start": 20250416,
+      "trade_end": 20250718,
+      "threshold": 97.16570311330882,
+      "model_sha256": {
+        "A2C": "fabf53e45e54a9e2582dd17257eb8f7dee41a05b56d6ade0c012d4fe24316dba",
+        "PPO": "bf119881649f7a39cab80d30407a594689b7dae855a8463c0ca5672d7d5c1442",
+        "DDPG": "707549d42705749adb36b0492ea18f390ef5138528d65b83b1b47df93a68c3cb"
+      },
+      "training_seeds": {
+        "A2C": 318911,
+        "PPO": 318912,
+        "DDPG": 318913
+      },
+      "scores": {
+        "PPO": -0.1508797245240598,
+        "A2C": -0.18744432425188426,
+        "DDPG": -0.14923129408968727
+      }
+    },
+    {
+      "fold": 20,
+      "winner": "PPO",
+      "validation_start": 20250416,
+      "validation_end": 20250718,
+      "trade_start": 20250721,
+      "trade_end": 20251023,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "a546a0cad3dca91fffca1626b95645229c21076b35744edeed4be2eeff476c1d",
+        "PPO": "cacf04fbdb1eac9fafd4aeb54c69807902f51e0ae47ce1d6cfe35d92af554ce8",
+        "DDPG": "d1cdb1306c186d0fde5172e034c8ab5d33144e30e9447ccccdd370bb71263136"
+      },
+      "training_seeds": {
+        "A2C": 318921,
+        "PPO": 318922,
+        "DDPG": 318923
+      },
+      "scores": {
+        "PPO": 0.5415085975851233,
+        "A2C": 0.3719052709398265,
+        "DDPG": 0.5260008560563464
+      }
+    },
+    {
+      "fold": 21,
+      "winner": "A2C",
+      "validation_start": 20250721,
+      "validation_end": 20251023,
+      "trade_start": 20251024,
+      "trade_end": 20251230,
+      "threshold": 257.9189009592024,
+      "model_sha256": {
+        "A2C": "930b76be94446c00d054bc724c3f49dbbb2a8913592fd97a6bf6d8aff3e3a1b6",
+        "PPO": "f9e360b25e5642226095ea73482cec9dd3456a30784f9ebed8de699a0b9e3064",
+        "DDPG": "c910af0c471e10bfa76b72716955e7a038a639e6f8a9012a43bd03e1cff65cb1"
+      },
+      "training_seeds": {
+        "A2C": 318931,
+        "PPO": 318932,
+        "DDPG": 318933
+      },
+      "scores": {
+        "PPO": 0.19135726887910645,
+        "A2C": 0.3154404280367738,
+        "DDPG": 0.27962709064940267
+      }
+    }
+  ],
+  "metrics": {
+    "return_pct": 33.61079831199538,
+    "mdd_pct": -25.81095542358549
+  },
+  "initial_cash": 1000000000.0,
+  "trade_risk_days": 234,
+  "delayed_forced_exits": 0,
+  "delayed_after_risk_cleared": 0,
+  "market_sha256": "88c846ce8b999e62ea769558db068ccbe02560c317a50ee8e7e9c59f59c5346e",
+  "daily_sha256": "7c6a739cc898fe891072e81a5f70e2439cedfce2e2fb770d6ab0d368f9c55b60"
+}

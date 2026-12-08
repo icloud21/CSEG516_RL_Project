@@ -73,6 +73,46 @@ python3 scripts/download_models.py --group baseline
 "$RL_PY" scripts/replay_baseline_actions.py
 ```
 
+## Replay the algorithm and discount experiments
+
+Run from the repository root. The daily accounts are included in Git. Python 3.10+ with NumPy can recompute both tables without downloading model weights.
+
+```bash
+PAIRED=Project/post2020/paired_order_training
+POLICIES="$PAIRED/next_open/single_policy_ablation"
+DISCOUNT="$PAIRED/ppo_discount"
+.venv-check/bin/python "$POLICIES/check_results.py"
+.venv-check/bin/python "$DISCOUNT/check_summary.py"
+```
+
+To reproduce every policy decision, install the pinned training runtime above. The early and late downloads include the original candidate banks for both experiments. The discount download contains 195 PPO2 candidates trained at γ = 0.95 and two γ = 0.99 retraining controls. All three assets are verified against the [release manifest](../models/manifest.json).
+
+```bash
+python3 scripts/prepare_data.py --period all
+python3 scripts/download_models.py --group early
+python3 scripts/download_models.py --group late
+python3 scripts/download_models.py --group discount
+"$RL_PY" "$POLICIES/replay_single_policies.py" --workers 4
+"$RL_PY" "$DISCOUNT/gamma_eval.py" --workers 4
+.venv-check/bin/python "$POLICIES/check_results.py" --results reproduction-output/single-policy
+.venv-check/bin/python "$DISCOUNT/check_summary.py" --results reproduction-output/ppo-discount --audit-models
+```
+
+The first replay builds 50 next-open accounts for three fixed algorithms and two model-selection rules. The second builds 40 accounts for PPO2 alone and the three-candidate Sharpe selector, each at two PPO2 discounts. Both checks compare every trading date and account against the published daily tables (tolerance KRW 0.0001). The discount check also compares daily cash, positions, fills and fees, along with all 195 sets of validation scores and selected policies. The model audit compares the 195 new candidates with their γ = 0.99 parents and checks the two reproducibility controls. [Algorithm results](../Project/post2020/paired_order_training/next_open/single_policy_ablation/README.md) · [Discount results](../Project/post2020/paired_order_training/ppo_discount/README.md)
+
+To repeat one γ = 0.95 training window from scratch, run either of the first two commands below. Fresh weights are written to `training-output/ppo-discount/`. When the published discount bank is installed, the trainer compares each new parameter tensor with its released counterpart. The full training command runs all 195 windows, plus one γ = 0.99 control per period.
+
+```bash
+"$RL_PY" "$DISCOUNT/train_discount.py" --period early --seed 84217 --fold 1
+"$RL_PY" "$DISCOUNT/train_discount.py" --period late --seed 84217 --fold 1
+# Both periods and all seeds
+"$RL_PY" "$DISCOUNT/train_discount.py" --workers 4
+"$RL_PY" "$DISCOUNT/gamma_eval.py" --bank training-output/ppo-discount/gamma095 --output reproduction-output/retrained-discount --workers 4
+.venv-check/bin/python "$DISCOUNT/check_summary.py" --results reproduction-output/retrained-discount
+```
+
+A separate checkout prepared both price panels and the Celltrion tradability record, verified their hashes and replayed both full periods using the release weights. All 61,025 daily account values in the algorithm comparison and all 48,820 in the discount comparison matched the archived values exactly. For each period, the first window with seed 84217 was also retrained from scratch at γ = 0.95. After 99,968 steps, all 35,611 parameter values in each model matched its release copy. The other γ = 0.95 candidates were verified by replay and model audit.
+
 <a name="처음부터-학습"></a>
 
 ## Train from scratch

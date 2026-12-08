@@ -18,7 +18,8 @@
       "sha256": "9ab2e12b327c0a498fb7de795730c81442aad3b44a0b3911986941774d1b7f06",
       "unpacked_bytes": 116783207,
       "files": 1440,
-      "candidate_models": 540
+      "candidate_models": 540,
+      "release": "report-v1-models"
     },
     {
       "group": "late",
@@ -28,7 +29,8 @@
       "sha256": "72a80013d500b0313600d0576918dd28ec5b301828dc70ef71e71c0839210936",
       "unpacked_bytes": 136321660,
       "files": 1680,
-      "candidate_models": 630
+      "candidate_models": 630,
+      "release": "report-v1-models"
     },
     {
       "group": "baseline",
@@ -38,7 +40,22 @@
       "sha256": "a68654670bfe7e673fb1b245ec858a46972df57512ef8457eee4aed5acc7fb9d",
       "unpacked_bytes": 159426017,
       "files": 1100,
-      "candidate_models": 540
+      "candidate_models": 540,
+      "release": "report-v1-models"
+    },
+    {
+      "group": "discount",
+      "release": "ppo-discount-v1",
+      "filename": "ppo-discount-models.zip",
+      "url": "https://github.com/icloud21/CSEG516_RL_Project/releases/download/ppo-discount-v1/ppo-discount-models.zip",
+      "bytes": 28407762,
+      "sha256": "7288e77c8d90bcfcb1eb4ca28cb14aa21e092c0c7c705c5c261a00076c6ce47c",
+      "unpacked_bytes": 33365739,
+      "files": 394,
+      "candidate_models": 195,
+      "control_retraining_models": 2,
+      "file_manifest": "ppo-discount-checksums.csv",
+      "file_manifest_sha256": "88a40bb0a363599c2d0a3fbb4570ee16e0ede23544c6b178d9b0d012be8bcca4"
     }
   ]
 }

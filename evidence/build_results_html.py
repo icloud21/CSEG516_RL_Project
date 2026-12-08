@@ -131,6 +131,32 @@ Year-end cumulative returns start on 1 September 2020. Calendar-year returns use
 {benchmark}<p class="note"><a href="reports/next-open-year-ends.csv">Returns at every year-end</a></p></section>'''
 
 
+def policy_experiments():
+    paired = "Project/post2020/paired_order_training"
+    experiments = [
+        ("Fixed algorithms and selection measures", "next_open/single_policy_ablation",
+         {"sharpe": "Validation Sharpe", "a2c": "A2C", "ppo2": "PPO2", "ddpg": "DDPG",
+          "return_select": "Validation return"},
+         "Each rule used KRW-sized orders and a new candidate bank every 63 trading days."),
+        ("PPO2 discount factor", "ppo_discount",
+         {"ppo099": "PPO2 only · 0.99", "ppo095": "PPO2 only · 0.95",
+          "sharpe099": "Sharpe selection · 0.99", "sharpe095": "Sharpe selection · 0.95"},
+         "Only PPO2 was retrained at 0.95. A2C and DDPG remained the same. The main strategy retains 0.99."),
+    ]
+    sections = []
+    for title, folder, labels, note in experiments:
+        path = f"{paired}/{folder}/results/summary.csv"
+        records = []
+        for row in rows(DATA.parents[1] / path):
+            records.append((PERIODS[row["period"]], labels[row["strategy"]], signed(float(row["mean_return_pct"])),
+                            f'{float(row["sample_sd_return_pp"]):.2f}', signed(float(row["mean_mdd_pct"]))))
+        result = table("Net results across five matched seeds", ["Period", "Policy", "Mean return (%)",
+                       "Sample SD (pp)", "Mean max. drawdown (%)"], records)
+        sections.append(f'<section><h2>{title}</h2><p>{note}</p>{result}'
+                        f'<p class="note"><a href="{path}">Paired differences and confidence intervals</a></p></section>')
+    return "".join(sections)
+
+
 def scenario(title, archive, calendar, has_hold):
     cols = PAIR_COLS + (["hold"] if has_hold else [])
     days, nav = trajectories(archive, calendar, cols)
@@ -180,6 +206,7 @@ def main():
 Each account started with KRW 1 billion and paid 0.10% of the transaction value on each purchase and sale.
 Orders used whole units of the adjusted price series. Around corporate actions these units can differ from historical exchange shares.</p></header>
 {crossover()}
+{policy_experiments()}
 {followup_benchmark()}
 <section><h2>Replication of Table 4</h2><p>The authors’ published accounts cover 2016.01.05 through 2020.08.14 with trades at the closing price.
 The public materials did not include the original model weights, initial random states, or complete Korean trading environment.

@@ -30,6 +30,17 @@ Each column below adds one change to the previous one. The first switch keeps th
 
 In the first period, changing the training rule after switching execution and validation added 40.35 pp. In the follow-up, changing execution alone added 38.59 pp, and changing training last reduced the mean by 2.43 pp. These contrasts describe this order of changes on the two observed histories. [Results by seed](reports/next-open-crossover-by-seed.csv) · [Paired-seed and trading-date intervals](reports/next-open-crossover-intervals.csv) · [Validation selections](evidence/data/open_cross_selections.csv)
 
+## Which Policy Traded the KRW Orders?
+
+| Mean net return over five seeds | A2C only | PPO2 only | DDPG only | Select by validation Sharpe | Select by validation return |
+|---|---:|---:|---:|---:|---:|
+| 2016–2020 | +72.62% | +96.37% | +50.17% | +107.25% | +97.86% |
+| 2020–2025 | +27.21% | +26.61% | +47.71% | +38.41% | +37.43% |
+
+Every rule used fresh candidates each window and the same next-open execution. Sharpe selection led in the first period. In the follow-up, DDPG beat Sharpe selection in four of five seed pairs. The mean difference was +9.30 pp, with a paired-seed 95% interval of −8.64 to +27.23 pp. [Policy and selection results](Project/post2020/paired_order_training/next_open/single_policy_ablation/results/summary.csv)
+
+The main strategy retains PPO2’s discount factor of 0.99. Retraining 195 PPO2 candidates at 0.95 changed standalone returns by −12.48 pp and +2.57 pp in the two periods. With A2C and DDPG held fixed and the winner reselected by validation Sharpe, the changes were −21.66 pp and −1.72 pp. [Discount experiment, drawdowns and intervals](Project/post2020/paired_order_training/ppo_discount/results/summary.csv)
+
 ## Experiment Design
 
 - A2C, PPO2 and DDPG each map the same 181 inputs to 30 continuous order signals. Every 63 trading days the policy with the highest validation Sharpe ratio trades the following window. Both pipelines apply the same trading costs and risk-triggered liquidation. [Policy selections by window and seed](evidence/data/next_open_policy_selections.csv)
@@ -64,7 +75,7 @@ python3 -m venv .venv-check
 .venv-check/bin/python evidence/verify_report.py
 ```
 
-A successful check ends with `All report checks passed.` It covers the daily accounts, the five paired seeds, model selection and year-end returns. [Install the training environment](scripts/README.md#install-the-training-environment) · [Replay saved models](scripts/README.md#replay-trades-with-saved-models) · [Train from scratch](scripts/README.md#train-from-scratch)
+A successful check ends with `All report checks passed.` It reads the published daily accounts, including both new experiments. To repeat policy selection and trading from weights, follow the replay guide. It includes price preparation, the pinned CPU environment and the command to retrain PPO2 at 0.95. [Replay the algorithm and discount experiments](scripts/README.md#replay-the-algorithm-and-discount-experiments) · [Train the original candidates](scripts/README.md#train-from-scratch)
 
 To repeat the next-open crossover with the prepared prices and downloaded weights, use the training interpreter defined in the setup guide.
 
@@ -79,6 +90,8 @@ To repeat the next-open crossover with the prepared prices and downloaded weight
 | [Reports and results](reports/) · [Daily accounts](evidence/) · [Exploratory experiments](experiments/README.md) | Verify the main comparisons and inspect alternative features, training windows and risk rules |
 
 ## Download Models
+
+The algorithm comparison reuses the original and follow-up candidate archives below. The discount release adds 195 PPO2 models trained at 0.95 and two independently retrained 0.99 controls. Run `python3 scripts/download_models.py --group discount` to install and check the new archive. [PPO2 discount models (ZIP)](https://github.com/icloud21/CSEG516_RL_Project/releases/download/ppo-discount-v1/ppo-discount-models.zip)
 
 [Original period · 540 candidate models](https://github.com/icloud21/CSEG516_RL_Project/releases/download/report-v1-models/paired-early.zip) · [Follow-up · 630 candidate models](https://github.com/icloud21/CSEG516_RL_Project/releases/download/report-v1-models/paired-late.zip) · [Independent replications · 540 models](https://github.com/icloud21/CSEG516_RL_Project/releases/download/report-v1-models/baseline-replications.zip) · [Exploratory models](https://github.com/icloud21/CSEG516_RL_Project/releases/tag/exploration-v1-models)
 

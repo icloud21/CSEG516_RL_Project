@@ -11,6 +11,7 @@ import io
 import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import subprocess
 import sys
 from urllib.request import Request, urlopen
 
@@ -327,6 +328,13 @@ def run_tests(online):
     sys.path.insert(0, str(ROOT / "scripts"))
     from summarize_open_crossover import verify_intervals
     verify_intervals()
+    paired = ROOT / "Project/post2020/paired_order_training"
+    for label, script in (
+        ("Fixed algorithms and validation selection", paired / "next_open/single_policy_ablation/check_results.py"),
+        ("PPO2 discount comparison", paired / "ppo_discount/check_summary.py"),
+    ):
+        subprocess.run([sys.executable, str(script)], check=True, stdout=subprocess.DEVNULL)
+        print(f"{label}: verified from the published daily accounts.")
 
 
 if __name__ == "__main__":

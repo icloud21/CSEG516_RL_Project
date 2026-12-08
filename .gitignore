@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *.log
 /training-output/
+/reproduction-output/
 /data/eaastudrl/
 /data/post2020/raw/
 /data/post2020/panel.csv
@@ -14,6 +15,8 @@ Project/**/results/
 !Project/post2020/paired_order_training/results/
 Project/post2020/paired_order_training/results/*
 !Project/post2020/paired_order_training/results/order_pipeline_comparison.json
+!Project/post2020/paired_order_training/next_open/single_policy_ablation/results/
+!Project/post2020/paired_order_training/ppo_discount/results/
 Project/post2020/paired_order_training/next_open/celltrion*.txt
 Project/post2020/paired_order_training/cost_sensitivity/results.json
 Project/post2020/paired_order_training/cost_sensitivity/replayed_30bp.json
